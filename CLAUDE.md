@@ -58,7 +58,7 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 
 - Email: marco.caruso98@gmail.com
 - GitHub: https://github.com/MarkNuar
-- LinkedIn: https://www.linkedin.com/in/marco-giuseppe-caruso-ba2492122/
+- LinkedIn: https://www.linkedin.com/in/marknuar
 - (Twitter @marknuar exists on the old site — NOT included unless Marco asks.)
 
 ## Project structure
