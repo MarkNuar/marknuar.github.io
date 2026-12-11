@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { projects, contact } from '../data/projects';
-import heroImage from '../assets/hero-planets.png';
+import heroImage from '../assets/hero.jpg';
 
 const linkIcon = { source: 'code', video: 'play', web: 'web' } as const;
 
@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
       src={heroImage}
       alt=""
       class="hero__bg"
-      widths={[768, 1280, 1915]}
+      widths={[768, 1280, 1920]}
       sizes="100vw"
       loading="eager"
       fetchpriority="high"

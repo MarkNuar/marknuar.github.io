@@ -24,8 +24,9 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 
 - Minimalistic, Material Design look, similar in spirit to the old Google Sites page.
 - Single home page, top to bottom:
-  1. **Hero:** name "Marco Caruso" over a full-width background image (the three-planets image
-     from the old site), with a dark overlay for legibility.
+  1. **Hero:** name "Marco Caruso" over a full-width background image (`src/assets/hero.jpg`, a
+     sunrise over a planet; replaced the old three-planets image), with a gradient overlay that is
+     light at the top (keeps the sun bright) and darker at the bottom (keeps the name legible).
   2. **Short description:** "Hi, I am Marco, Game Developer & Computer Science Engineer."
      followed by section heading "A collection of my works".
   3. **Projects:** stacked vertically, one card per project (image, title, description, link buttons).
@@ -81,7 +82,7 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 ## Assets
 
 Images go in `src/assets/` (optimized by Astro's `<Image>`). Use lowercase extensions (`.jpg`, `.png`):
-- `hero-planets.*` — background image (three planets)
+- `hero.jpg` — hero/banner background (sunrise over a planet); also used for the social preview image
 - `g-ravity.*`, `greedy-goblins.*`, `hells-chicken.*` — project thumbnails
 - `arkanoid.*` — optional
 The images are supplied by Marco (they could not be downloaded automatically from Google Sites).
