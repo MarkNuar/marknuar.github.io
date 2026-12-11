@@ -1,0 +1,290 @@
+/* Material-inspired, minimal theme. Accent teal is taken from the hero planets. */
+:root {
+  --md-primary: #1f6f6a;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #d3ece9;
+  --md-on-primary-container: #0b2c2a;
+  --md-surface: #f7f8f8;
+  --md-surface-card: #ffffff;
+  --md-on-surface: #191c1c;
+  --md-on-surface-variant: #4a5453;
+  --md-outline: #c7d0cf;
+  --hero-bg: #05070a;
+
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --elev-1: 0 1px 2px rgb(0 0 0 / 0.08), 0 1px 3px 1px rgb(0 0 0 / 0.05);
+  --elev-2: 0 2px 6px rgb(0 0 0 / 0.1), 0 6px 16px rgb(0 0 0 / 0.08);
+
+  --content-width: 960px;
+  font-family: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--md-on-surface);
+  background: var(--md-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
+}
+
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--md-primary);
+}
+
+:focus-visible {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 3px;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--content-width));
+  margin-inline: auto;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: clamp(320px, 62vh, 620px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--hero-bg);
+  color: #fff;
+  text-align: center;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.25) 0%, rgb(0 0 0 / 0.55) 100%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 1.25rem;
+}
+
+.hero__name {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-shadow: 0 2px 24px rgb(0 0 0 / 0.6);
+}
+
+.hero__role {
+  margin: 0.75rem 0 0;
+  font-size: clamp(1rem, 2.2vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+/* ---------- Sections ---------- */
+.section {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.section--intro {
+  padding-bottom: 0;
+}
+
+.intro {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  font-weight: 400;
+  line-height: 1.45;
+  max-width: 40ch;
+}
+
+.section__title {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  font-weight: 500;
+}
+
+/* ---------- Project cards ---------- */
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  background: var(--md-surface-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--elev-1);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: var(--elev-2);
+  transform: translateY(-2px);
+}
+
+.card__media {
+  background: #0b0f14;
+  aspect-ratio: 16 / 9;
+  height: 100%;
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__body {
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card__title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.card__desc {
+  margin: 0;
+  color: var(--md-on-surface-variant);
+}
+
+.chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--md-outline);
+  border-radius: 8px;
+  color: var(--md-on-surface-variant);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 40px;
+  padding: 0 1.25rem 0 1rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn--filled {
+  background: var(--md-primary);
+  color: var(--md-on-primary);
+}
+
+.btn--filled:hover {
+  background: #185955;
+  box-shadow: var(--elev-1);
+}
+
+.btn--tonal {
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+}
+
+.btn--tonal:hover {
+  background: #c1e2de;
+}
+
+/* ---------- Contact ---------- */
+.section--contact {
+  background: var(--md-surface-card);
+  border-top: 1px solid var(--md-outline);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.footer {
+  padding-block: 1.5rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--md-on-surface-variant);
+  background: var(--md-surface-card);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .card {
+    grid-template-columns: 1fr;
+  }
+  .card__media {
+    height: auto;
+  }
+  .card__body {
+    padding: 1.25rem;
+  }
+}

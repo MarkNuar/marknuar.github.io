@@ -17,7 +17,7 @@ https://sites.google.com/view/marcogiuseppecaruso/home
   Only aggregate traffic is wanted (visits over time, pages, referrers) — no per-person tracking,
   no cookies, no Google Analytics. Snippet goes in the base layout `<head>`:
   `<script data-goatcounter="https://marknuar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`
-  GoatCounter site code: **TBD (Marco will provide)**.
+  GoatCounter site code: `marknuar` (dashboard: https://marknuar.goatcounter.com).
 - **Video:** embed/link YouTube; never commit large video files.
 
 ## Design
@@ -61,6 +61,16 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 - LinkedIn: https://www.linkedin.com/in/marco-giuseppe-caruso-ba2492122/
 - (Twitter @marknuar exists on the old site — NOT included unless Marco asks.)
 
+## Project structure
+
+- `src/data/projects.ts` — projects + contact data (add a project = add one entry + its image)
+- `src/pages/index.astro` — the single page
+- `src/layouts/BaseLayout.astro` — `<head>`, meta/OG tags, GoatCounter script
+- `src/components/Icon.astro` — inline SVG icons
+- `src/styles/global.css` — Material-inspired theme (accent teal `#1f6f6a`)
+- `.github/workflows/deploy.yml` — build + deploy to Pages on push to `main`
+- Local dev: Node >= 22.23.4, `npm install`, `npm run dev` → http://localhost:4321
+
 ## Exclusions (important)
 
 - Do NOT include anything about Hot Wheels: Infinite Rush (Milestone project) for now.
@@ -68,7 +78,7 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 
 ## Assets
 
-Images go in `src/assets/` (optimized by Astro's `<Image>`):
+Images go in `src/assets/` (optimized by Astro's `<Image>`). Use lowercase extensions (`.jpg`, `.png`):
 - `hero-planets.*` — background image (three planets)
 - `g-ravity.*`, `greedy-goblins.*`, `hells-chicken.*` — project thumbnails
 - `arkanoid.*` — optional
@@ -76,8 +86,9 @@ The images are supplied by Marco (they could not be downloaded automatically fro
 
 ## Open items
 
-- [ ] Marco creates the empty public repo `MarkNuar.github.io`
-- [ ] Marco provides the GoatCounter site code
-- [ ] Marco provides the images
+- [x] Marco creates the empty public repo `MarkNuar.github.io`
+- [x] Marco provides the GoatCounter site code
+- [x] Marco provides the images
+- [x] Initial site built (Astro 7, data in `src/data/projects.ts`, styles in `src/styles/global.css`)
 - [ ] Set Pages source to "GitHub Actions" after the first push
 - [ ] Later: custom domain

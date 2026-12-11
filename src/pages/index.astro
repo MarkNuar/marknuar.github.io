@@ -1,0 +1,130 @@
+---
+import { Image, getImage } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { projects, contact } from '../data/projects';
+import heroImage from '../assets/hero-planets.png';
+
+const linkIcon = { source: 'code', video: 'play', web: 'web' } as const;
+
+// Social preview image (1200x630) generated from the hero.
+const og = await getImage({ src: heroImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const year = new Date().getFullYear();
+---
+
+<BaseLayout
+  title="Marco Caruso — Game Developer"
+  description="Portfolio of Marco Caruso, Game Developer & Computer Science Engineer: Unreal Engine, Unity and WebGL projects."
+  ogImage={og.src}
+>
+  <header class="hero">
+    <Image
+      src={heroImage}
+      alt=""
+      class="hero__bg"
+      widths={[768, 1280, 1915]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero__content">
+      <h1 class="hero__name">Marco Caruso</h1>
+      <p class="hero__role">Game Developer</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="section section--intro">
+      <div class="container">
+        <p class="intro">Hi, I am Marco, Game Developer &amp; Computer Science Engineer.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="works-title">
+      <div class="container">
+        <h2 class="section__title" id="works-title">A collection of my works</h2>
+        <ul class="projects">
+          {
+            projects.map((p) => (
+              <li>
+                <article class="card">
+                  <div class="card__media">
+                    {p.image && (
+                      <Image
+                        src={p.image}
+                        alt={p.imageAlt ?? p.title}
+                        widths={[400, 640, 960]}
+                        sizes="(max-width: 720px) 100vw, 440px"
+                      />
+                    )}
+                  </div>
+                  <div class="card__body">
+                    <h3 class="card__title">{p.title}</h3>
+                    <p class="card__desc">{p.description}</p>
+                    {p.tags && (
+                      <ul class="chips" aria-label="Technologies">
+                        {p.tags.map((t) => (
+                          <li class="chip">{t}</li>
+                        ))}
+                      </ul>
+                    )}
+                    <div class="actions">
+                      {p.links.map((l, i) => (
+                        <a
+                          class={`btn ${i === 0 ? 'btn--filled' : 'btn--tonal'}`}
+                          href={l.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <Icon name={linkIcon[l.kind]} />
+                          {l.label}
+                          <span class="sr-only"> for {p.title} (opens in a new tab)</span>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 class="section__title" id="contact-title">Contact</h2>
+        <div class="contact">
+          <a class="btn btn--filled" href={`mailto:${contact.email}`}>
+            <Icon name="mail" />
+            {contact.email}
+          </a>
+          <a class="btn btn--tonal" href={contact.github} target="_blank" rel="noopener noreferrer">
+            <Icon name="github" />
+            GitHub
+          </a>
+          <a class="btn btn--tonal" href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+            <Icon name="linkedin" />
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">© {year} Marco Caruso</footer>
+</BaseLayout>
+
+<style is:global>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>
