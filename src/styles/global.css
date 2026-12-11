@@ -179,10 +179,9 @@ a {
 
 .intro {
   margin: 0;
-  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
   font-weight: 400;
   line-height: 1.45;
-  max-width: 40ch;
 }
 
 .section__title {
