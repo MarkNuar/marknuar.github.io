@@ -79,5 +79,5 @@ export const projects: Project[] = [
 export const contact = {
   email: 'marco.caruso98@gmail.com',
   github: 'https://github.com/MarkNuar',
-  linkedin: 'https://www.linkedin.com/in/marco-giuseppe-caruso-ba2492122/',
+  linkedin: 'https://www.linkedin.com/in/marknuar',
 };
