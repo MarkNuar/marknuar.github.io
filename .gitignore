@@ -1,0 +1,45 @@
+# --- Astro build output ---
+dist/
+.astro/
+
+# --- Dependencies ---
+node_modules/
+
+# --- Logs ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Environment variables ---
+.env
+.env.*
+!.env.example
+
+# --- Claude Code (personal, not shared) ---
+CLAUDE.local.md
+.claude/settings.local.json
+
+# --- macOS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# --- Windows ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- Editors / IDEs ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# --- Large media (host videos on YouTube instead) ---
+*.mp4
+*.mov
+*.webm
+*.mkv

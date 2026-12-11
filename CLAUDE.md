@@ -1,0 +1,83 @@
+# Portfolio site — Marco Giuseppe Caruso
+
+Personal portfolio for Marco Caruso (GitHub: MarkNuar), Game Developer & Software Engineer
+at Milestone SRL (Milan). Replaces the old Google Sites portfolio:
+https://sites.google.com/view/marcogiuseppecaruso/home
+
+## Decisions (already agreed)
+
+- **Generator:** Astro, static output only (no server code).
+- **Hosting:** GitHub Pages from the repo `MarkNuar/MarkNuar.github.io` → served at
+  `https://marknuar.github.io/` (root path, no base path).
+- **Deploy:** GitHub Actions workflow on push to `main` (official `withastro/action` +
+  `actions/deploy-pages`). Pages source must be set to "GitHub Actions" in repo settings.
+- **Custom domain:** later. When added: DNS record + Pages settings + update `site` in
+  `astro.config.mjs` (+ `public/CNAME` if needed). Keep everything root-relative so the move is trivial.
+- **Analytics:** GoatCounter (hosted, free, cookieless, no GDPR banner needed).
+  Only aggregate traffic is wanted (visits over time, pages, referrers) — no per-person tracking,
+  no cookies, no Google Analytics. Snippet goes in the base layout `<head>`:
+  `<script data-goatcounter="https://marknuar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>`
+  GoatCounter site code: **TBD (Marco will provide)**.
+- **Video:** embed/link YouTube; never commit large video files.
+
+## Design
+
+- Minimalistic, Material Design look, similar in spirit to the old Google Sites page.
+- Single home page, top to bottom:
+  1. **Hero:** name "Marco Caruso" over a full-width background image (the three-planets image
+     from the old site), with a dark overlay for legibility.
+  2. **Short description:** "Hi, I am Marco, Game Developer & Computer Science Engineer."
+     followed by section heading "A collection of my works".
+  3. **Projects:** stacked vertically, one card per project (image, title, description, link buttons).
+  4. **Contact:** email, GitHub, LinkedIn.
+- Responsive, accessible (alt text, contrast), light page weight. Self-host fonts or use system fonts.
+- Projects should be data-driven (e.g. a content collection or a `projects.ts` array) so adding one
+  is a single entry.
+
+## Content
+
+### Projects (in this order)
+
+1. **G-Ravity** — Software based on procedural content generation for teaching the theory of
+   universal gravitation.
+   - Source: https://github.com/MarkNuar/Unity_G-ravity
+   - Gameplays (YouTube playlist): https://youtube.com/playlist?list=PL1bT7e4oorYMuQiCv6lTGJrjyUJdeYIom
+2. **Greedy Goblins** — An online multiplayer game made with Unreal Engine, using client-server
+   prediction and reconciliation.
+   - Source: https://github.com/MarkNuar/UE4_GreedyGoblins
+   - Trailer: https://youtu.be/t3vYdjqVHCY
+3. **Hell's Chicken** — A 2.5D platform game made with Unity, set in a hellish world.
+   - Source: https://github.com/MarkNuar/Unity_HellsChicken
+   - Trailer: https://youtu.be/7PXGnfp35ew
+4. **Arkanoid** — A recreation of the classic retro game, made with JavaScript and the GLSL
+   shading language.
+   - Source: https://github.com/MarkNuar/WebGL_Arkanoid
+   - No image on the old site → use a screenshot if provided, else a styled placeholder.
+
+### Contact
+
+- Email: marco.caruso98@gmail.com
+- GitHub: https://github.com/MarkNuar
+- LinkedIn: https://www.linkedin.com/in/marco-giuseppe-caruso-ba2492122/
+- (Twitter @marknuar exists on the old site — NOT included unless Marco asks.)
+
+## Exclusions (important)
+
+- Do NOT include anything about Hot Wheels: Infinite Rush (Milestone project) for now.
+- Do NOT include work experience or education — that lives in the CV.
+
+## Assets
+
+Images go in `src/assets/` (optimized by Astro's `<Image>`):
+- `hero-planets.*` — background image (three planets)
+- `g-ravity.*`, `greedy-goblins.*`, `hells-chicken.*` — project thumbnails
+- `arkanoid.*` — optional
+The images are supplied by Marco (they could not be downloaded automatically from Google Sites).
+
+## Open items
+
+- [ ] Marco creates the empty public repo `MarkNuar.github.io`
+- [ ] Marco provides the GoatCounter site code
+- [ ] Marco provides the images
+- [ ] Set Pages source to "GitHub Actions" after the first push
+- [ ] Later: custom domain
