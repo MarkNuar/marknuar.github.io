@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
@@ -26,6 +27,20 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#0b0f14" />
 
+    <!-- Apply the saved (or OS) theme before first paint to avoid a flash. -->
+    <script is:inline>
+      (function () {
+        var theme;
+        try {
+          theme = localStorage.getItem('theme');
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -41,6 +56,43 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
       src="//gc.zgo.at/count.js"></script>
   </head>
   <body>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
+      <Icon name="moon" size={22} class="icon-moon" />
+      <Icon name="sun" size={22} class="icon-sun" />
+    </button>
     <slot />
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.querySelector('.theme-toggle');
+        if (!btn) return;
+        function label() {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          btn.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+        }
+        btn.hidden = false;
+        label();
+        btn.addEventListener('click', function () {
+          var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+          label();
+        });
+        // Follow OS changes only while the visitor hasn't picked a theme.
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        mq.addEventListener('change', function (e) {
+          var saved;
+          try {
+            saved = localStorage.getItem('theme');
+          } catch (err) {}
+          if (saved) return;
+          root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+          label();
+        });
+      })();
+    </script>
   </body>
 </html>

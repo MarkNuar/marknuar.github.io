@@ -67,7 +67,9 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 - `src/pages/index.astro` — the single page
 - `src/layouts/BaseLayout.astro` — `<head>`, meta/OG tags, GoatCounter script
 - `src/components/Icon.astro` — inline SVG icons
-- `src/styles/global.css` — Material-inspired theme (accent teal `#1f6f6a`)
+- `src/styles/global.css` — Material-inspired theme (accent teal `#1f6f6a`); light + dark via CSS
+  variables on `:root[data-theme]`. Theme toggle lives in `BaseLayout.astro` (OS preference by default,
+  choice saved in `localStorage`, inline head script prevents a flash of the wrong theme)
 - `.github/workflows/deploy.yml` — build + deploy to Pages on push to `main`
 - Local dev: Node >= 22.23.4, `npm install`, `npm run dev` → http://localhost:4321
 
@@ -90,5 +92,6 @@ The images are supplied by Marco (they could not be downloaded automatically fro
 - [x] Marco provides the GoatCounter site code
 - [x] Marco provides the images
 - [x] Initial site built (Astro 7, data in `src/data/projects.ts`, styles in `src/styles/global.css`)
-- [ ] Set Pages source to "GitHub Actions" after the first push
+- [x] Set Pages source to "GitHub Actions" after the first push
+- [x] Dark mode with toggle
 - [ ] Later: custom domain
