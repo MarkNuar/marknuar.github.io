@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
   <main>
     <section class="section section--intro">
       <div class="container">
-        <p class="intro">Hi, I am Marco, Game Developer &amp; Computer Science Engineer.</p>
+        <p class="intro">Hi, I am Marco, Game Developer&nbsp;&amp; <span class="nowrap">Computer Science Engineer.</span></p>
       </div>
     </section>
 
@@ -116,6 +116,10 @@ const year = new Date().getFullYear();
 </BaseLayout>
 
 <style is:global>
+  .nowrap {
+    white-space: nowrap;
+  }
+
   .sr-only {
     position: absolute;
     width: 1px;

@@ -10,6 +10,11 @@
   --md-on-surface-variant: #4a5453;
   --md-outline: #c7d0cf;
   --hero-bg: #05070a;
+  --md-primary-hover: #185955;
+  --md-tonal-hover: #c1e2de;
+  --hero-overlay-top: rgb(0 0 0 / 0.25);
+  --hero-overlay-bottom: rgb(0 0 0 / 0.55);
+  color-scheme: light;
 
   --radius-card: 16px;
   --radius-pill: 999px;
@@ -22,6 +27,47 @@
   background: var(--md-surface);
   -webkit-font-smoothing: antialiased;
 }
+
+/* Dark theme: chosen explicitly via the toggle, or from the OS when no choice is stored. */
+:root[data-theme='dark'] {
+  --md-primary: #80d5cd;
+  --md-on-primary: #003734;
+  --md-primary-container: #0f4f4b;
+  --md-on-primary-container: #a6f1e8;
+  --md-surface: #0e1313;
+  --md-surface-card: #182020;
+  --md-on-surface: #dee4e2;
+  --md-on-surface-variant: #b4c0be;
+  --md-outline: #33403e;
+  --md-primary-hover: #9be6de;
+  --md-tonal-hover: #15605b;
+  --hero-overlay-bottom: rgb(14 19 19 / 0.85);
+  --elev-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 3px 1px rgb(0 0 0 / 0.25);
+  --elev-2: 0 2px 6px rgb(0 0 0 / 0.45), 0 6px 16px rgb(0 0 0 / 0.35);
+  color-scheme: dark;
+}
+
+/* No-JS fallback: follow the OS setting. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --md-primary: #80d5cd;
+    --md-on-primary: #003734;
+    --md-primary-container: #0f4f4b;
+    --md-on-primary-container: #a6f1e8;
+    --md-surface: #0e1313;
+    --md-surface-card: #182020;
+    --md-on-surface: #dee4e2;
+    --md-on-surface-variant: #b4c0be;
+    --md-outline: #33403e;
+    --md-primary-hover: #9be6de;
+    --md-tonal-hover: #15605b;
+    --hero-overlay-bottom: rgb(14 19 19 / 0.85);
+    --elev-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 3px 1px rgb(0 0 0 / 0.25);
+    --elev-2: 0 2px 6px rgb(0 0 0 / 0.45), 0 6px 16px rgb(0 0 0 / 0.35);
+    color-scheme: dark;
+  }
+}
+
 
 *,
 *::before,
@@ -45,6 +91,9 @@ html {
 body {
   margin: 0;
   line-height: 1.6;
+  background: var(--md-surface);
+  color: var(--md-on-surface);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 img {
@@ -92,7 +141,7 @@ a {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(0 0 0 / 0.25) 0%, rgb(0 0 0 / 0.55) 100%);
+  background: linear-gradient(180deg, var(--hero-overlay-top) 0%, var(--hero-overlay-bottom) 100%);
 }
 
 .hero__content {
@@ -130,10 +179,9 @@ a {
 
 .intro {
   margin: 0;
-  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  font-size: clamp(1.15rem, 2.6vw, 1.6rem);
   font-weight: 400;
   line-height: 1.45;
-  max-width: 40ch;
 }
 
 .section__title {
@@ -243,7 +291,7 @@ a {
 }
 
 .btn--filled:hover {
-  background: #185955;
+  background: var(--md-primary-hover);
   box-shadow: var(--elev-1);
 }
 
@@ -253,7 +301,7 @@ a {
 }
 
 .btn--tonal:hover {
-  background: #c1e2de;
+  background: var(--md-tonal-hover);
 }
 
 /* ---------- Contact ---------- */
@@ -274,6 +322,46 @@ a {
   font-size: 0.85rem;
   color: var(--md-on-surface-variant);
   background: var(--md-surface-card);
+}
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 50%;
+  background: rgb(20 26 26 / 0.55);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: var(--elev-1);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle:hover {
+  background: rgb(20 26 26 / 0.75);
+  transform: scale(1.05);
+}
+
+/* Show the icon of the theme you would switch TO. */
+.theme-toggle .icon-sun,
+:root[data-theme='dark'] .theme-toggle .icon-moon {
+  display: none;
+}
+
+:root[data-theme='dark'] .theme-toggle .icon-sun {
+  display: block;
 }
 
 /* ---------- Responsive ---------- */
