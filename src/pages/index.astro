@@ -145,7 +145,23 @@ const year = new Date().getFullYear();
       hero.style.setProperty('--p', String(p));
     }
 
+    // Maximum scroll position, used by the iOS pinned-header animation (see "ios-pin" in
+    // global.css). Kept up to date when the page or viewport size changes.
+    var root = document.documentElement;
+    var lastPinEnd = -1;
+    function measurePinEnd() {
+      var end = Math.max(0, root.scrollHeight - root.clientHeight);
+      if (end !== lastPinEnd) {
+        lastPinEnd = end;
+        hero.style.setProperty('--pin-end', end + 'px');
+      }
+    }
+
     measure();
+    measurePinEnd();
+    window.addEventListener('resize', measurePinEnd);
+    window.addEventListener('load', measurePinEnd);
+    if (window.ResizeObserver) new ResizeObserver(measurePinEnd).observe(document.body);
     if (!cssDriven) window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', function () {
       if (window.innerWidth !== lastW) {

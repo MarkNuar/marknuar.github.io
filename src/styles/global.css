@@ -324,6 +324,39 @@ a {
   }
 }
 
+/* ios-pin:start
+ * iOS / iPadOS (WebKit) only: instead of `position: sticky`, keep the header in normal flow and
+ * pin it with a scroll-driven `translate` that cancels the scroll once it has collapsed
+ * (translate = scrollY - (hero height - bar height)). WebKit does not draw the part of a stuck
+ * sticky element that lies above the visible page area, so in in-app browsers with a see-through
+ * toolbar over the page (Telegram) the black cap was missing and page content showed through.
+ * A normally-flowing element is drawn there. --pin-end is the maximum scroll position, measured in
+ * index.astro; the translate maps linearly to exactly match the scroll position up to it.
+ * `-webkit-touch-callout` is only supported by iOS WebKit, so other browsers keep native sticky.
+ */
+@keyframes hero-pin {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 calc(var(--pin-end, 100000px) - var(--hero-h) + var(--bar-h));
+  }
+}
+
+@supports (animation-timeline: scroll()) and (-webkit-touch-callout: none) {
+  .hero {
+    position: relative;
+    top: auto;
+    animation-name: hero-pin;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+    animation-range: calc(var(--hero-h) - var(--bar-h)) var(--pin-end, 100000px);
+  }
+}
+/* ios-pin:end */
+
 /* ---------- Sections ---------- */
 .section {
   padding-block: clamp(2.5rem, 6vw, 4.5rem);
