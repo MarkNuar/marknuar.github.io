@@ -75,6 +75,18 @@
   box-sizing: border-box;
 }
 
+/* Green custom cursors (fall back to the system ones if the SVG can't load). */
+html {
+  cursor: url('/cursors/arrow.svg') 3 3, auto;
+}
+
+a,
+button,
+summary,
+[role='button'] {
+  cursor: url('/cursors/pointer.svg') 9 2, pointer;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -338,7 +350,6 @@ a {
   border-radius: 50%;
   background: rgb(20 26 26 / 0.55);
   color: #fff;
-  cursor: pointer;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: var(--elev-1);
