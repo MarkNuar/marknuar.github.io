@@ -71,6 +71,8 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 - `src/styles/global.css` — Material-inspired theme (accent teal `#1f6f6a`); light + dark via CSS
   variables on `:root[data-theme]`. Theme toggle lives in `BaseLayout.astro` (OS preference by default,
   choice saved in `localStorage`, inline head script prevents a flash of the wrong theme)
+- `public/cursors/` — green custom cursors (`arrow.svg` default, `pointer.svg` on links/buttons),
+  applied in `global.css` with system cursors as fallback
 - `.github/workflows/deploy.yml` — build + deploy to Pages on push to `main`
 - Local dev: Node >= 22.23.4, `npm install`, `npm run dev` → http://localhost:4321
 
