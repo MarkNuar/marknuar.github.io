@@ -44,6 +44,9 @@ https://sites.google.com/view/marcogiuseppecaruso/home
   2. **Short description:** "Hi, I am Marco, Game Developer & Computer Science Engineer."
      followed by section heading "A collection of my works".
   3. **Projects:** stacked vertically, one card per project (image, title, description, link buttons).
+     Side-by-side card layout (> 720px): the picture is scaled to its column's width (`height: auto`)
+     and centered vertically on a dark background — never give `.card__media` a fixed aspect ratio
+     there, or it overflows into the text on narrow/landscape screens. ≤ 720px: stacked, 16:9 cover.
   4. **Contact:** email, GitHub, LinkedIn.
 - Responsive, accessible (alt text, contrast), light page weight. Self-host fonts or use system fonts.
 - **Zoom disabled on mobile (Marco's request):** viewport meta `maximum-scale=1, user-scalable=no`,
