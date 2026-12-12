@@ -37,7 +37,10 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      only measures `--hero-dy` / `--hero-scale` (on load, font load and width changes); for browsers
      without scroll-driven animations it also sets `--p` (0→1) on scroll as a fallback.
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
-     The theme toggle (40px, fixed top-right) is sized to fit inside the bar.
+     The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
+     bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
+     extension painted over a fixed button during overscroll at the top. It follows the header with
+     a scroll-driven `translate` (keeps 8px from the viewport top); `transform` is left for hover.
   2. **Short description:** "Hi, I am Marco, Game Developer & Computer Science Engineer."
      followed by section heading "A collection of my works".
   3. **Projects:** stacked vertically, one card per project (image, title, description, link buttons).
@@ -79,6 +82,7 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 - `src/pages/index.astro` — the single page
 - `src/layouts/BaseLayout.astro` — `<head>`, meta/OG tags, GoatCounter script
 - `src/components/Icon.astro` — inline SVG icons
+- `src/components/ThemeToggle.astro` — theme toggle button (behavior script in `BaseLayout.astro`)
 - `src/styles/global.css` — Material-inspired theme (accent teal `#1f6f6a`); light + dark via CSS
   variables on `:root[data-theme]`. Theme toggle lives in `BaseLayout.astro` (OS preference by default,
   choice saved in `localStorage`, inline head script prevents a flash of the wrong theme)

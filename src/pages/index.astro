@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { projects, contact } from '../data/projects';
 
 const linkIcon = { source: 'code', video: 'play', web: 'web' } as const;
@@ -15,6 +16,7 @@ const year = new Date().getFullYear();
 >
   <!-- Plain black banner for now. To bring a background image back, see "Hero" in CLAUDE.md. -->
   <header class="hero">
+    <ThemeToggle />
     <div class="hero__content">
       <h1 class="hero__name">Marco Caruso</h1>
       <p class="hero__role">Game Developer</p>
@@ -120,7 +122,7 @@ const year = new Date().getFullYear();
     function measure() {
       // Layout positions are unaffected by transforms, so offsetTop/offsetHeight give the
       // expanded-state geometry even while the header is collapsed.
-      var heroH = hero.offsetHeight;
+      var heroH = hero.getBoundingClientRect().height; // unrounded, matches the CSS height
       var barH = parseFloat(getComputedStyle(hero).getPropertyValue('--bar-h')) || 56;
       var nameCenter = content.offsetTop + name.offsetTop + name.offsetHeight / 2;
       var fontPx = parseFloat(getComputedStyle(name).fontSize) || 40;

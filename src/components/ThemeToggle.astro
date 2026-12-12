@@ -1,0 +1,10 @@
+---
+// Theme toggle button. Its behavior (click, saved choice, label) is wired by the script in
+// BaseLayout.astro. It lives inside the sticky header (see .theme-toggle in global.css).
+import Icon from './Icon.astro';
+---
+
+<button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
+  <Icon name="moon" size={22} class="icon-moon" />
+  <Icon name="sun" size={22} class="icon-sun" />
+</button>
