@@ -43,6 +43,12 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      offset by it). Normally above the page and never seen; fills the area behind see-through in-app
      browser toolbars (Telegram). It must be part of the header's own box — a separate absolutely
      positioned element above it (tried in PR #13) was not drawn by iOS WebKit.
+     **iOS only (PR #15, "ios-pin" block in `global.css`):** WebKit also doesn't draw the part of a
+     *stuck sticky* element above the visible area, so on iOS/iPadOS (`@supports
+     (-webkit-touch-callout: none)`) the header is NOT sticky: it stays in normal flow and a
+     scroll-driven `translate` (`hero-pin`, range `hero-h − bar-h` → `--pin-end`) cancels the scroll
+     once collapsed. `--pin-end` = max scroll, measured in `index.astro` (resize/load/ResizeObserver);
+     the mapping stays exact even if it's off. Other browsers keep native `position: sticky`.
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
