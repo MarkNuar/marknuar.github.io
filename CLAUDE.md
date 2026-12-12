@@ -27,6 +27,8 @@ https://sites.google.com/view/marcogiuseppecaruso/home
   1. **Hero:** name "Marco Caruso" over a full-width background image (`src/assets/hero.jpg`, a
      sunrise over a planet; replaced the old three-planets image), with a gradient overlay that is
      light at the top (keeps the sun bright) and darker at the bottom (keeps the name legible).
+     Hero height `clamp(240px, 46.5vh, 465px)`; image framed at `object-position: center 28%` so the
+     sun, sky and atmosphere stay visible; name/subtitle sit at the bottom, over the dark land.
   2. **Short description:** "Hi, I am Marco, Game Developer & Computer Science Engineer."
      followed by section heading "A collection of my works".
   3. **Projects:** stacked vertically, one card per project (image, title, description, link buttons).

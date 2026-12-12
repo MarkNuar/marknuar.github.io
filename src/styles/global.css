@@ -131,9 +131,10 @@ a {
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
-  min-height: clamp(320px, 62vh, 620px);
+  min-height: clamp(240px, 46.5vh, 465px);
   display: grid;
-  place-items: center;
+  /* Name sits low, on the darker land, leaving the sun and sky clear above it. */
+  place-items: end center;
   overflow: hidden;
   background: var(--hero-bg);
   color: #fff;
@@ -146,7 +147,8 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  /* Keep the sun, sky and atmosphere in frame when the image is cropped. */
+  object-position: center 28%;
 }
 
 .hero::after {
@@ -159,7 +161,7 @@ a {
 .hero__content {
   position: relative;
   z-index: 1;
-  padding: 2rem 1.25rem;
+  padding: 2rem 1.25rem clamp(1.5rem, 4vh, 2.75rem);
 }
 
 .hero__name {
