@@ -131,9 +131,11 @@ a {
 /* ---------- Hero ---------- */
 /*
  * Collapsing header: the hero is sticky with a negative `top`, so it scrolls up until only the
- * bottom `--bar-h` pixels remain visible, then stays pinned as a slim bar. A small script in
- * index.astro sets `--p` (0 = expanded, 1 = collapsed) from the scroll position, and the name is
- * moved/scaled with transforms only, so the transition is smooth on desktop and mobile.
+ * bottom `--bar-h` pixels remain visible, then stays pinned as a slim bar.
+ * The name/subtitle/shadow are animated with CSS scroll-driven animations (see the @supports block
+ * below), which run on the compositor and stay in sync with scrolling. Browsers without support
+ * fall back to a script in index.astro that sets `--p` (0 = expanded, 1 = collapsed).
+ * `--hero-dy` / `--hero-scale` are measured by that script on load and resize.
  */
 .hero {
   --hero-h: clamp(240px, 46.5vh, 465px);
@@ -145,11 +147,22 @@ a {
   height: var(--hero-h);
   display: grid;
   place-items: center;
-  overflow: hidden;
   background: var(--hero-bg);
   color: #fff;
   text-align: center;
-  box-shadow: 0 2px 12px rgb(0 0 0 / calc(0.35 * var(--p)));
+}
+
+/* Soft shadow under the bar; only its opacity changes (cheap, no repaint of a box-shadow). */
+.hero::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 12px;
+  background: linear-gradient(180deg, rgb(0 0 0 / 0.28), rgb(0 0 0 / 0));
+  pointer-events: none;
+  opacity: var(--p);
 }
 
 /* Small-viewport units keep the height stable while mobile browser bars show/hide. */
@@ -205,6 +218,74 @@ a {
   text-transform: uppercase;
   /* Fades out during the first half of the collapse. */
   opacity: calc(0.9 * max(0, 1 - var(--p) * 2.2));
+  will-change: opacity;
+}
+
+/* Compositor-driven version: progress = scroll position from 0 to (hero height - bar height). */
+@keyframes hero-content-collapse {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--hero-dy, 0px));
+  }
+}
+
+@keyframes hero-name-collapse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(var(--hero-scale, 1));
+  }
+}
+
+@keyframes hero-role-fade {
+  0% {
+    opacity: 0.9;
+  }
+  45%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes hero-shadow-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .hero__content,
+  .hero__name,
+  .hero__role,
+  .hero::before {
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px calc(var(--hero-h) - var(--bar-h));
+  }
+
+  .hero__content {
+    animation-name: hero-content-collapse;
+  }
+
+  .hero__name {
+    animation-name: hero-name-collapse;
+  }
+
+  .hero__role {
+    animation-name: hero-role-fade;
+  }
+
+  .hero::before {
+    animation-name: hero-shadow-in;
+  }
 }
 
 /* ---------- Sections ---------- */

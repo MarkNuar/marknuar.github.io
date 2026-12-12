@@ -104,49 +104,46 @@ const year = new Date().getFullYear();
 </BaseLayout>
 
 <script is:inline>
-  // Collapsing header: maps scroll position to --p (0 expanded -> 1 collapsed) on the hero.
+  // Collapsing header. Modern browsers animate it in CSS (scroll-driven animations); this script
+  // only measures how far the name moves and how much it shrinks (--hero-dy, --hero-scale).
+  // Older browsers without scroll-driven animations also get --p updated on every scroll event.
   (function () {
     var hero = document.querySelector('.hero');
     var content = hero && hero.querySelector('.hero__content');
     var name = hero && hero.querySelector('.hero__name');
     if (!hero || !content || !name) return;
 
+    var cssDriven = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
     var range = 1;
-    var ticking = false;
+    var lastW = 0;
 
     function measure() {
-      // Read sizes in the expanded state.
-      hero.style.setProperty('--p', '0');
+      // Layout positions are unaffected by transforms, so offsetTop/offsetHeight give the
+      // expanded-state geometry even while the header is collapsed.
       var heroH = hero.offsetHeight;
       var barH = parseFloat(getComputedStyle(hero).getPropertyValue('--bar-h')) || 56;
-      var heroTop = hero.getBoundingClientRect().top;
-      var nameRect = name.getBoundingClientRect();
-      var nameCenter = nameRect.top - heroTop + nameRect.height / 2;
-      var collapsedFontPx = 20;
+      var nameCenter = content.offsetTop + name.offsetTop + name.offsetHeight / 2;
       var fontPx = parseFloat(getComputedStyle(name).fontSize) || 40;
       range = Math.max(1, heroH - barH);
-      // Name ends centered in the visible bar, which is the bottom barH px of the hero.
       hero.style.setProperty('--hero-dy', heroH - barH / 2 - nameCenter + 'px');
-      hero.style.setProperty('--hero-scale', String(Math.min(1, collapsedFontPx / fontPx)));
+      hero.style.setProperty('--hero-scale', String(Math.min(1, 20 / fontPx)));
+      lastW = window.innerWidth;
       update();
     }
 
     function update() {
-      ticking = false;
+      if (cssDriven) return;
       var p = Math.min(1, Math.max(0, window.scrollY / range));
-      hero.style.setProperty('--p', p.toFixed(4));
-    }
-
-    function onScroll() {
-      if (!ticking) {
-        ticking = true;
-        requestAnimationFrame(update);
-      }
+      hero.style.setProperty('--p', String(p));
     }
 
     measure();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', measure);
+    if (!cssDriven) window.addEventListener('scroll', update, { passive: true });
+    // Mobile browsers fire resize when their toolbars show/hide while scrolling; only re-measure
+    // when the width changes (the hero height uses svh, so it doesn't change in that case).
+    window.addEventListener('resize', function () {
+      if (window.innerWidth !== lastW) measure();
+    });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   })();
 </script>

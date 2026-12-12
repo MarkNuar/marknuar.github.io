@@ -31,9 +31,12 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      in `index.astro` (plus `ogImage` for the social preview), and restore the name's `text-shadow`.
      The `.hero::after` gradient overlay is still in `global.css`.
      **Collapsing header:** on scroll the hero shrinks into a 56px sticky bar with just the name.
-     Implemented as `position: sticky` with a negative `top` (CSS) + an inline script at the bottom of
-     `index.astro` that sets `--p` (0 expanded → 1 collapsed) from `scrollY`, plus `--hero-dy` /
-     `--hero-scale` measured on load/resize. Only transforms/opacity animate (smooth on mobile).
+     `position: sticky` with a negative `top`; the name/subtitle/shadow use CSS scroll-driven
+     animations (`animation-timeline: scroll(root)`, range 0 → hero height − bar height), which run on
+     the compositor and stay in sync with scrolling. The inline script at the bottom of `index.astro`
+     only measures `--hero-dy` / `--hero-scale` (on load, font load and width changes); for browsers
+     without scroll-driven animations it also sets `--p` (0→1) on scroll as a fallback.
+     Animate only transform/opacity here — no box-shadow, height or font-size changes.
      The theme toggle (40px, fixed top-right) is sized to fit inside the bar.
   2. **Short description:** "Hi, I am Marco, Game Developer & Computer Science Engineer."
      followed by section heading "A collection of my works".
