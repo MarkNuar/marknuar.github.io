@@ -9,7 +9,7 @@
   --md-on-surface: #191c1c;
   --md-on-surface-variant: #4a5453;
   --md-outline: #c7d0cf;
-  --hero-bg: #05070a;
+  --hero-bg: #000000;
   --md-primary-hover: #185955;
   --md-tonal-hover: #c1e2de;
   --hero-overlay-top: rgb(0 0 0 / 0.05);
@@ -133,8 +133,7 @@ a {
   position: relative;
   min-height: clamp(240px, 46.5vh, 465px);
   display: grid;
-  /* Name sits low, on the darker land, leaving the sun and sky clear above it. */
-  place-items: end center;
+  place-items: center;
   overflow: hidden;
   background: var(--hero-bg);
   color: #fff;
@@ -161,7 +160,7 @@ a {
 .hero__content {
   position: relative;
   z-index: 1;
-  padding: 2rem 1.25rem clamp(1.5rem, 4vh, 2.75rem);
+  padding: 2rem 1.25rem;
 }
 
 .hero__name {
@@ -170,7 +169,6 @@ a {
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.05;
-  text-shadow: 0 2px 24px rgb(0 0 0 / 0.6);
 }
 
 .hero__role {
