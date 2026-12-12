@@ -1,0 +1,177 @@
+---
+// Easter egg in the Contact section: the button turns into a tiny pixel spaceship that flies
+// around the screen, bounces off the edges and bursts into pixels after 5 bounces.
+// The sprite is an original pixel design ("#" = filled pixel), drawn as one SVG path.
+const SPRITE = [
+  '.....#.....',
+  '....###....',
+  '...##.##...',
+  '...#####...',
+  '.#.#####.#.',
+  '###########',
+  '#..#.#.#..#',
+];
+
+const W = SPRITE[0].length;
+const H = SPRITE.length;
+const path = SPRITE.flatMap((row, y) =>
+  [...row].map((c, x) => (c === '#' ? `M${x} ${y}h1v1h-1z` : '')),
+).join('');
+---
+
+<button
+  class="btn btn--tonal launch-btn"
+  type="button"
+  data-launch
+  data-ship-path={path}
+  data-ship-w={W}
+  data-ship-h={H}
+  aria-label="Launch a tiny spaceship (just for fun)"
+>
+  <svg
+    class="icon launch-btn__icon"
+    width="22"
+    height="14"
+    viewBox={`0 0 ${W} ${H}`}
+    fill="currentColor"
+    shape-rendering="crispEdges"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <path d={path} />
+  </svg>
+  Launch
+</button>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-launch]');
+
+  if (btn) {
+    const path = btn.dataset.shipPath ?? '';
+    const gridW = Number(btn.dataset.shipW) || 11;
+    const gridH = Number(btn.dataset.shipH) || 7;
+    const PX = 3; // screen pixels per sprite pixel
+    const SPEED = 520; // px per second
+    const MAX_BOUNCES = 5;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let flying = false;
+
+    const shipSvg = (cls: string) =>
+      `<svg class="${cls}" width="${gridW * PX}" height="${gridH * PX}" viewBox="0 0 ${gridW} ${gridH}" ` +
+      `fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="${path}"/></svg>`;
+
+    function explode(cx: number, cy: number) {
+      const layer = document.createElement('div');
+      layer.className = 'ship-burst';
+      layer.style.left = `${cx}px`;
+      layer.style.top = `${cy}px`;
+      document.body.appendChild(layer);
+      const count = 14;
+      for (let i = 0; i < count; i++) {
+        const bit = document.createElement('span');
+        layer.appendChild(bit);
+        const a = (i / count) * Math.PI * 2 + Math.random() * 0.4;
+        const d = 28 + Math.random() * 34;
+        bit.animate(
+          [
+            { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+            {
+              transform: `translate(calc(-50% + ${Math.cos(a) * d}px), calc(-50% + ${Math.sin(a) * d}px)) scale(0.4)`,
+              opacity: 0,
+            },
+          ],
+          { duration: 650, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' },
+        );
+      }
+      setTimeout(() => layer.remove(), 700);
+    }
+
+    function finish(cx: number, cy: number) {
+      explode(cx, cy);
+      setTimeout(() => {
+        btn!.classList.remove('is-launched');
+        flying = false;
+      }, 700);
+    }
+
+    btn.addEventListener('click', () => {
+      if (flying) return;
+      flying = true;
+
+      const r = btn.getBoundingClientRect();
+      const w = gridW * PX;
+      const h = gridH * PX;
+      btn.classList.add('is-launched');
+
+      if (reduceMotion) {
+        finish(r.left + r.width / 2, r.top + r.height / 2);
+        return;
+      }
+
+      const ship = document.createElement('div');
+      ship.className = 'ship';
+      ship.innerHTML = shipSvg('ship__sprite');
+      document.body.appendChild(ship);
+      const sprite = ship.firstElementChild as SVGElement;
+      sprite.animate([{ transform: 'scale(0.3)' }, { transform: 'scale(1)' }], {
+        duration: 220,
+        easing: 'ease-out',
+      });
+
+      let x = r.left + r.width / 2 - w / 2;
+      let y = r.top + r.height / 2 - h / 2;
+      // Head upwards at a random angle between 30° and 150°.
+      const angle = (-30 - Math.random() * 120) * (Math.PI / 180);
+      let vx = Math.cos(angle) * SPEED;
+      let vy = Math.sin(angle) * SPEED;
+      let bounces = 0;
+      let last = performance.now();
+      const radius = Math.hypot(w, h) / 2;
+
+      const place = () => {
+        const deg = (Math.atan2(vy, vx) * 180) / Math.PI + 90; // nose points along the motion
+        ship.style.transform = `translate(${x}px, ${y}px) rotate(${deg}deg)`;
+      };
+      place();
+
+      const step = (now: number) => {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        x += vx * dt;
+        y += vy * dt;
+
+        // Bounce on the ship's rotated size (half its diagonal around the center), so no part of
+        // it ever leaves the screen whatever its heading.
+        const cx = x + w / 2;
+        const cy = y + h / 2;
+        const minC = radius;
+        const maxCX = document.documentElement.clientWidth - radius;
+        const maxCY = window.innerHeight - radius;
+        let hit = false;
+        if ((cx <= minC && vx < 0) || (cx >= maxCX && vx > 0)) {
+          x = Math.max(minC, Math.min(maxCX, cx)) - w / 2;
+          vx = -vx;
+          hit = true;
+        }
+        if ((cy <= minC && vy < 0) || (cy >= maxCY && vy > 0)) {
+          y = Math.max(minC, Math.min(maxCY, cy)) - h / 2;
+          vy = -vy;
+          hit = true;
+        }
+        place();
+
+        if (hit) {
+          bounces++;
+          sprite.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 160 });
+          if (bounces >= MAX_BOUNCES) {
+            ship.remove();
+            finish(x + w / 2, y + h / 2);
+            return;
+          }
+        }
+        requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+</script>

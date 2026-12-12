@@ -511,6 +511,56 @@ a {
   gap: 0.75rem;
 }
 
+/* ---------- Launch easter egg (src/components/LaunchButton.astro) ---------- */
+.launch-btn {
+  border: 0;
+  font-family: inherit;
+  transition: background-color 0.15s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+.launch-btn__icon {
+  image-rendering: pixelated;
+}
+
+/* While the ship is flying the button keeps its space (no layout jump) but is hidden. */
+.launch-btn.is-launched {
+  opacity: 0;
+  transform: scale(0.6);
+  pointer-events: none;
+}
+
+.ship {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  color: var(--md-primary);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ship__sprite {
+  display: block;
+}
+
+.ship-burst {
+  position: fixed;
+  z-index: 50;
+  width: 0;
+  height: 0;
+  color: var(--md-primary);
+  pointer-events: none;
+}
+
+.ship-burst span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+}
+
 .footer {
   padding-block: 1.5rem;
   text-align: center;
