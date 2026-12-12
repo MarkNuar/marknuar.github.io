@@ -38,8 +38,11 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      panel after load). The inline script at the bottom of `index.astro` only measures the
      width-dependent `--hero-name-k` / `--hero-scale` (load, font load, width changes); for browsers
      without scroll-driven animations it also sets `--p` (0→1) on scroll as a fallback.
-     `.hero__cap`: black block above the header (bottom: 100%, 100vh tall, `--hero-cap` colour) —
-     invisible normally, but fills the area behind see-through in-app browser toolbars (Telegram).
+     **Black cap:** the header box extends `--cap-h` (100vh) ABOVE its visible part (`padding-top`
+     + negative `margin-top`, sticky `top` and `height` include it; `::after` overlay and toggle are
+     offset by it). Normally above the page and never seen; fills the area behind see-through in-app
+     browser toolbars (Telegram). It must be part of the header's own box — a separate absolutely
+     positioned element above it (tried in PR #13) was not drawn by iOS WebKit.
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
