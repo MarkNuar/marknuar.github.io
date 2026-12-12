@@ -16,6 +16,7 @@ const year = new Date().getFullYear();
 >
   <!-- Plain black banner for now. To bring a background image back, see "Hero" in CLAUDE.md. -->
   <header class="hero">
+    <div class="hero__cap" aria-hidden="true"></div>
     <ThemeToggle />
     <div class="hero__content">
       <h1 class="hero__name">Marco Caruso</h1>
@@ -106,9 +107,11 @@ const year = new Date().getFullYear();
 </BaseLayout>
 
 <script is:inline>
-  // Collapsing header. Modern browsers animate it in CSS (scroll-driven animations); this script
-  // only measures how far the name moves and how much it shrinks (--hero-dy, --hero-scale).
-  // Older browsers without scroll-driven animations also get --p updated on every scroll event.
+  // Collapsing header. Modern browsers animate it in CSS (scroll-driven animations). This script
+  // measures two width-dependent values: --hero-name-k (the name's offset from the center of the
+  // name+subtitle block) and --hero-scale (how much the name shrinks). The travel distance itself
+  // (--hero-dy) is computed in CSS from the current header height, so height changes need no JS.
+  // Browsers without scroll-driven animations also get --p updated on every scroll event.
   (function () {
     var hero = document.querySelector('.hero');
     var content = hero && hero.querySelector('.hero__content');
@@ -119,17 +122,20 @@ const year = new Date().getFullYear();
     var range = 1;
     var lastW = 0;
 
-    function measure() {
-      // Layout positions are unaffected by transforms, so offsetTop/offsetHeight give the
-      // expanded-state geometry even while the header is collapsed.
-      var heroH = hero.getBoundingClientRect().height; // unrounded, matches the CSS height
+    function measureRange() {
       var barH = parseFloat(getComputedStyle(hero).getPropertyValue('--bar-h')) || 56;
-      var nameCenter = content.offsetTop + name.offsetTop + name.offsetHeight / 2;
+      range = Math.max(1, hero.getBoundingClientRect().height - barH);
+    }
+
+    function measure() {
+      // offsetTop/offsetHeight ignore transforms, so they give the expanded-state layout.
+      var blockCenter = content.offsetHeight / 2;
+      var nameCenter = name.offsetTop + name.offsetHeight / 2;
       var fontPx = parseFloat(getComputedStyle(name).fontSize) || 40;
-      range = Math.max(1, heroH - barH);
-      hero.style.setProperty('--hero-dy', heroH - barH / 2 - nameCenter + 'px');
+      hero.style.setProperty('--hero-name-k', blockCenter - nameCenter + 'px');
       hero.style.setProperty('--hero-scale', String(Math.min(1, 20 / fontPx)));
       lastW = window.innerWidth;
+      measureRange();
       update();
     }
 
@@ -141,10 +147,13 @@ const year = new Date().getFullYear();
 
     measure();
     if (!cssDriven) window.addEventListener('scroll', update, { passive: true });
-    // Mobile browsers fire resize when their toolbars show/hide while scrolling; only re-measure
-    // when the width changes (the hero height uses svh, so it doesn't change in that case).
     window.addEventListener('resize', function () {
-      if (window.innerWidth !== lastW) measure();
+      if (window.innerWidth !== lastW) {
+        measure();
+      } else if (!cssDriven) {
+        measureRange();
+        update();
+      }
     });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
   })();
