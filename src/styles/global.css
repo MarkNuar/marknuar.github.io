@@ -89,6 +89,8 @@ summary,
 
 html {
   scroll-behavior: smooth;
+  /* Allow scrolling, but no pinch-zoom or double-tap zoom on touch screens. */
+  touch-action: pan-x pan-y;
 }
 
 @media (prefers-reduced-motion: reduce) {
