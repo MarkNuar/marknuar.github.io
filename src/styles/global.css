@@ -259,11 +259,21 @@ a {
   }
 }
 
+@keyframes hero-toggle-follow {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 calc(var(--hero-h) - var(--bar-h));
+  }
+}
+
 @supports (animation-timeline: scroll()) {
   .hero__content,
   .hero__name,
   .hero__role,
-  .hero::before {
+  .hero::before,
+  .hero .theme-toggle {
     animation-duration: auto;
     animation-timing-function: linear;
     animation-fill-mode: both;
@@ -285,6 +295,10 @@ a {
 
   .hero::before {
     animation-name: hero-shadow-in;
+  }
+
+  .hero .theme-toggle {
+    animation-name: hero-toggle-follow;
   }
 }
 
@@ -445,11 +459,19 @@ a {
 }
 
 /* ---------- Theme toggle ---------- */
+/*
+ * The toggle sits inside the sticky header (not position: fixed), so mobile Safari's top-bar
+ * color extension during overscroll can't paint over it. While the header scrolls up, the toggle
+ * is shifted down by the same amount (`translate`, driven by the same scroll timeline as the
+ * name), so it stays 8px from the top of the viewport. `translate` is separate from `transform`,
+ * so the hover scale still works.
+ */
 .theme-toggle {
-  position: fixed;
+  position: absolute;
   top: 8px;
   right: 12px;
-  z-index: 10;
+  z-index: 2;
+  translate: 0 calc(var(--p) * (var(--hero-h) - var(--bar-h)));
   width: 40px;
   height: 40px;
   display: grid;

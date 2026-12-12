@@ -1,5 +1,4 @@
 ---
-import Icon from '../components/Icon.astro';
 import '@fontsource/roboto/400.css';
 import '@fontsource/roboto/500.css';
 import '@fontsource/roboto/700.css';
@@ -56,10 +55,6 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
       src="//gc.zgo.at/count.js"></script>
   </head>
   <body>
-    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
-      <Icon name="moon" size={22} class="icon-moon" />
-      <Icon name="sun" size={22} class="icon-sun" />
-    </button>
     <slot />
 
     <script is:inline>
