@@ -1,32 +1,20 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { projects, contact } from '../data/projects';
-import heroImage from '../assets/hero.jpg';
 
 const linkIcon = { source: 'code', video: 'play', web: 'web' } as const;
 
-// Social preview image (1200x630) generated from the hero.
-const og = await getImage({ src: heroImage, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const year = new Date().getFullYear();
 ---
 
 <BaseLayout
   title="Marco Caruso — Game Developer"
   description="Portfolio of Marco Caruso, Game Developer & Computer Science Engineer: Unreal Engine, Unity and WebGL projects."
-  ogImage={og.src}
 >
+  <!-- Plain black banner for now. To bring a background image back, see "Hero" in CLAUDE.md. -->
   <header class="hero">
-    <Image
-      src={heroImage}
-      alt=""
-      class="hero__bg"
-      widths={[768, 1280, 1920]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
     <div class="hero__content">
       <h1 class="hero__name">Marco Caruso</h1>
       <p class="hero__role">Game Developer</p>
