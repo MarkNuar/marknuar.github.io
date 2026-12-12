@@ -30,6 +30,11 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      git history. To bring an image back: put it in `src/assets/`, re-add the `<Image class="hero__bg">`
      in `index.astro` (plus `ogImage` for the social preview), and restore the name's `text-shadow`.
      The `.hero::after` gradient overlay is still in `global.css`.
+     **Collapsing header:** on scroll the hero shrinks into a 56px sticky bar with just the name.
+     Implemented as `position: sticky` with a negative `top` (CSS) + an inline script at the bottom of
+     `index.astro` that sets `--p` (0 expanded → 1 collapsed) from `scrollY`, plus `--hero-dy` /
+     `--hero-scale` measured on load/resize. Only transforms/opacity animate (smooth on mobile).
+     The theme toggle (40px, fixed top-right) is sized to fit inside the bar.
   2. **Short description:** "Hi, I am Marco, Game Developer & Computer Science Engineer."
      followed by section heading "A collection of my works".
   3. **Projects:** stacked vertically, one card per project (image, title, description, link buttons).
