@@ -60,7 +60,11 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      Side-by-side card layout (> 720px): the picture is scaled to its column's width (`height: auto`)
      and centered vertically on a dark background — never give `.card__media` a fixed aspect ratio
      there, or it overflows into the text on narrow/landscape screens. ≤ 720px: stacked, 16:9 cover.
-  4. **Contact:** email, GitHub, LinkedIn.
+  4. **Contact:** email, GitHub, LinkedIn, plus a "Launch" easter-egg button
+     (`src/components/LaunchButton.astro`): turns into a small pixel spaceship (original sprite,
+     11×7 grid in the component) that flies across the screen (fixed position, rotates to its
+     heading, 520 px/s), bounces off the viewport edges and bursts into pixels after 5 bounces; then
+     the button comes back. Reduced-motion users get only the pixel burst.
 - Responsive, accessible (alt text, contrast), light page weight. Self-host fonts or use system fonts.
 - **Zoom disabled on mobile (Marco's request):** viewport meta `maximum-scale=1, user-scalable=no`,
   `touch-action: pan-x pan-y` on `html` (no pinch/double-tap zoom, scrolling still works), and a
@@ -103,6 +107,7 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 - `src/layouts/BaseLayout.astro` — `<head>`, meta/OG tags, GoatCounter script
 - `src/components/Icon.astro` — inline SVG icons
 - `src/components/ThemeToggle.astro` — theme toggle button (behavior script in `BaseLayout.astro`)
+- `src/components/LaunchButton.astro` — spaceship easter egg in the Contact section
 - `src/styles/global.css` — Material-inspired theme (accent teal `#1f6f6a`); light + dark via CSS
   variables on `:root[data-theme]`. Theme toggle lives in `BaseLayout.astro` (OS preference by default,
   choice saved in `localStorage`, inline head script prevents a flash of the wrong theme)

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import LaunchButton from '../components/LaunchButton.astro';
 import { projects, contact } from '../data/projects';
 
 const linkIcon = { source: 'code', video: 'play', web: 'web' } as const;
@@ -97,6 +98,7 @@ const year = new Date().getFullYear();
             <Icon name="linkedin" />
             LinkedIn
           </a>
+          <LaunchButton />
         </div>
       </div>
     </section>
