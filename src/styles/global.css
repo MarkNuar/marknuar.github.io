@@ -10,6 +10,7 @@
   --md-on-surface-variant: #4a5453;
   --md-outline: #c7d0cf;
   --hero-bg: #000000;
+  --hero-cap: #000000;
   --md-primary-hover: #185955;
   --md-tonal-hover: #c1e2de;
   --hero-overlay-top: rgb(0 0 0 / 0.05);
@@ -42,6 +43,7 @@
   --md-primary-hover: #9be6de;
   --md-tonal-hover: #15605b;
   --hero-overlay-bottom: rgb(14 19 19 / 0.85);
+  --hero-cap: #0a0d0d;
   --elev-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 3px 1px rgb(0 0 0 / 0.25);
   --elev-2: 0 2px 6px rgb(0 0 0 / 0.45), 0 6px 16px rgb(0 0 0 / 0.35);
   color-scheme: dark;
@@ -62,6 +64,7 @@
     --md-primary-hover: #9be6de;
     --md-tonal-hover: #15605b;
     --hero-overlay-bottom: rgb(14 19 19 / 0.85);
+    --hero-cap: #0a0d0d;
     --elev-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 1px 3px 1px rgb(0 0 0 / 0.25);
     --elev-2: 0 2px 6px rgb(0 0 0 / 0.45), 0 6px 16px rgb(0 0 0 / 0.35);
     color-scheme: dark;
@@ -143,6 +146,10 @@ a {
   --hero-h: clamp(240px, 46.5vh, 465px);
   --bar-h: 56px;
   --p: 0;
+  /* How far the name moves down to end centered in the bar. Pure CSS from the current header
+     height, so it stays right when the viewport height changes (e.g. Telegram's in-app browser
+     panel growing after load). --hero-name-k (name offset from the block's center) is measured. */
+  --hero-dy: calc(var(--hero-h) / 2 - var(--bar-h) / 2 + var(--hero-name-k, 0px));
   position: sticky;
   top: calc(var(--bar-h) - var(--hero-h));
   z-index: 5;
@@ -152,6 +159,21 @@ a {
   background: var(--hero-bg);
   color: #fff;
   text-align: center;
+}
+
+/*
+ * Black cap above the header. Normally it sits above the top of the page and is never seen, but
+ * in-app browsers like Telegram's draw a see-through toolbar over the top of the page and pin
+ * sticky elements just below it; without the cap, page content shows through behind that toolbar.
+ */
+.hero__cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 100vh;
+  background: var(--hero-cap);
+  pointer-events: none;
 }
 
 /* Soft shadow under the bar; only its opacity changes (cheap, no repaint of a box-shadow). */

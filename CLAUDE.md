@@ -33,9 +33,13 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      **Collapsing header:** on scroll the hero shrinks into a 56px sticky bar with just the name.
      `position: sticky` with a negative `top`; the name/subtitle/shadow use CSS scroll-driven
      animations (`animation-timeline: scroll(root)`, range 0 → hero height − bar height), which run on
-     the compositor and stay in sync with scrolling. The inline script at the bottom of `index.astro`
-     only measures `--hero-dy` / `--hero-scale` (on load, font load and width changes); for browsers
+     the compositor and stay in sync with scrolling. `--hero-dy` (how far the name travels) is pure
+     CSS from `--hero-h`, so viewport-height changes need no JS (Telegram's in-app browser grows its
+     panel after load). The inline script at the bottom of `index.astro` only measures the
+     width-dependent `--hero-name-k` / `--hero-scale` (load, font load, width changes); for browsers
      without scroll-driven animations it also sets `--p` (0→1) on scroll as a fallback.
+     `.hero__cap`: black block above the header (bottom: 100%, 100vh tall, `--hero-cap` colour) —
+     invisible normally, but fills the area behind see-through in-app browser toolbars (Telegram).
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
