@@ -485,9 +485,13 @@ a {
   color: var(--md-on-primary);
 }
 
-.btn--filled:hover {
-  background: var(--md-primary-hover);
-  box-shadow: var(--elev-1);
+/* Hover look only on devices with a real pointer: on touch screens it would stick after a tap
+   (e.g. the Launch button reappearing as if still pressed). */
+@media (hover: hover) {
+  .btn--filled:hover {
+    background: var(--md-primary-hover);
+    box-shadow: var(--elev-1);
+  }
 }
 
 .btn--tonal {
@@ -495,8 +499,10 @@ a {
   color: var(--md-on-primary-container);
 }
 
-.btn--tonal:hover {
-  background: var(--md-tonal-hover);
+@media (hover: hover) {
+  .btn--tonal:hover {
+    background: var(--md-tonal-hover);
+  }
 }
 
 /* ---------- Contact ---------- */

@@ -98,6 +98,8 @@ const path = SPRITE.flatMap((row, y) =>
       if (flying) return;
       flying = true;
 
+      // Drop focus so the button comes back looking untouched, like the other buttons.
+      btn.blur();
       const r = btn.getBoundingClientRect();
       const w = gridW * PX;
       const h = gridH * PX;
