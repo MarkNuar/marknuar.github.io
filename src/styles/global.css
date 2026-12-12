@@ -150,30 +150,28 @@ a {
      height, so it stays right when the viewport height changes (e.g. Telegram's in-app browser
      panel growing after load). --hero-name-k (name offset from the block's center) is measured. */
   --hero-dy: calc(var(--hero-h) / 2 - var(--bar-h) / 2 + var(--hero-name-k, 0px));
+  /*
+   * Black cap: the header box extends --cap-h ABOVE its visible part (padding-top, pulled up by a
+   * negative margin, so it sits above the top of the page and is normally never seen). In in-app
+   * browsers like Telegram's, which draw a see-through toolbar over the page and pin sticky
+   * elements below it, this cap fills the area behind that toolbar. It is part of the header's own
+   * box (not a separate element) because iOS WebKit skips drawing elements that lie entirely
+   * outside the visible page area.
+   */
+  --cap-h: 100vh;
   position: sticky;
-  top: calc(var(--bar-h) - var(--hero-h));
+  top: calc(var(--bar-h) - var(--hero-h) - var(--cap-h));
   z-index: 5;
-  height: var(--hero-h);
+  height: calc(var(--hero-h) + var(--cap-h));
+  margin-top: calc(-1 * var(--cap-h));
+  padding-top: var(--cap-h);
   display: grid;
   place-items: center;
-  background: var(--hero-bg);
+  background:
+    linear-gradient(var(--hero-cap), var(--hero-cap)) top / 100% var(--cap-h) no-repeat,
+    var(--hero-bg);
   color: #fff;
   text-align: center;
-}
-
-/*
- * Black cap above the header. Normally it sits above the top of the page and is never seen, but
- * in-app browsers like Telegram's draw a see-through toolbar over the top of the page and pin
- * sticky elements just below it; without the cap, page content shows through behind that toolbar.
- */
-.hero__cap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 100%;
-  height: 100vh;
-  background: var(--hero-cap);
-  pointer-events: none;
 }
 
 /* Soft shadow under the bar; only its opacity changes (cheap, no repaint of a box-shadow). */
@@ -209,7 +207,7 @@ a {
 .hero::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: var(--cap-h) 0 0 0;
   background: linear-gradient(180deg, var(--hero-overlay-top) 0%, var(--hero-overlay-top) 30%, var(--hero-overlay-bottom) 100%);
 }
 
@@ -498,7 +496,7 @@ a {
  */
 .theme-toggle {
   position: absolute;
-  top: 8px;
+  top: calc(var(--cap-h) + 8px);
   right: 12px;
   z-index: 2;
   translate: 0 calc(var(--p) * (var(--hero-h) - var(--bar-h)));

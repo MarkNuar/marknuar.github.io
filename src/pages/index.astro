@@ -16,7 +16,6 @@ const year = new Date().getFullYear();
 >
   <!-- Plain black banner for now. To bring a background image back, see "Hero" in CLAUDE.md. -->
   <header class="hero">
-    <div class="hero__cap" aria-hidden="true"></div>
     <ThemeToggle />
     <div class="hero__content">
       <h1 class="hero__name">Marco Caruso</h1>
@@ -124,7 +123,8 @@ const year = new Date().getFullYear();
 
     function measureRange() {
       var barH = parseFloat(getComputedStyle(hero).getPropertyValue('--bar-h')) || 56;
-      range = Math.max(1, hero.getBoundingClientRect().height - barH);
+      var capH = parseFloat(getComputedStyle(hero).paddingTop) || 0; // black cap above the header
+      range = Math.max(1, hero.getBoundingClientRect().height - capH - barH);
     }
 
     function measure() {
