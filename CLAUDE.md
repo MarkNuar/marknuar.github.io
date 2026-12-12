@@ -46,6 +46,10 @@ https://sites.google.com/view/marcogiuseppecaruso/home
   3. **Projects:** stacked vertically, one card per project (image, title, description, link buttons).
   4. **Contact:** email, GitHub, LinkedIn.
 - Responsive, accessible (alt text, contrast), light page weight. Self-host fonts or use system fonts.
+- **Zoom disabled on mobile (Marco's request):** viewport meta `maximum-scale=1, user-scalable=no`,
+  `touch-action: pan-x pan-y` on `html` (no pinch/double-tap zoom, scrolling still works), and a
+  `gesturestart/change/end` preventDefault in `BaseLayout.astro` for iOS Safari, which ignores the
+  meta tag. Apple may still allow zoom in some cases (accessibility); that can't be fully blocked.
 - Projects should be data-driven (e.g. a content collection or a `projects.ts` array) so adding one
   is a single entry.
 

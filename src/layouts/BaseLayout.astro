@@ -19,7 +19,11 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Zoom disabled on request. Android/Chrome honor this; iOS Safari ignores it (see global.css + script below). -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -75,6 +79,12 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
             localStorage.setItem('theme', next);
           } catch (e) {}
           label();
+        });
+        // Block pinch-zoom in Safari (it ignores user-scalable=no); no-op elsewhere.
+        ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (type) {
+          document.addEventListener(type, function (e) {
+            e.preventDefault();
+          }, { passive: false });
         });
         // Follow OS changes only while the visitor hasn't picked a theme.
         var mq = window.matchMedia('(prefers-color-scheme: dark)');
