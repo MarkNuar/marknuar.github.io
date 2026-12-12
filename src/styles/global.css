@@ -129,15 +129,34 @@ a {
 }
 
 /* ---------- Hero ---------- */
+/*
+ * Collapsing header: the hero is sticky with a negative `top`, so it scrolls up until only the
+ * bottom `--bar-h` pixels remain visible, then stays pinned as a slim bar. A small script in
+ * index.astro sets `--p` (0 = expanded, 1 = collapsed) from the scroll position, and the name is
+ * moved/scaled with transforms only, so the transition is smooth on desktop and mobile.
+ */
 .hero {
-  position: relative;
-  min-height: clamp(240px, 46.5vh, 465px);
+  --hero-h: clamp(240px, 46.5vh, 465px);
+  --bar-h: 56px;
+  --p: 0;
+  position: sticky;
+  top: calc(var(--bar-h) - var(--hero-h));
+  z-index: 5;
+  height: var(--hero-h);
   display: grid;
   place-items: center;
   overflow: hidden;
   background: var(--hero-bg);
   color: #fff;
   text-align: center;
+  box-shadow: 0 2px 12px rgb(0 0 0 / calc(0.35 * var(--p)));
+}
+
+/* Small-viewport units keep the height stable while mobile browser bars show/hide. */
+@supports (height: 1svh) {
+  .hero {
+    --hero-h: clamp(240px, 46.5svh, 465px);
+  }
 }
 
 .hero__bg {
@@ -161,6 +180,9 @@ a {
   position: relative;
   z-index: 1;
   padding: 2rem 1.25rem;
+  /* Set by the script: how far to move down so the name ends centered in the bar. */
+  transform: translateY(calc(var(--p) * var(--hero-dy, 0px)));
+  will-change: transform;
 }
 
 .hero__name {
@@ -169,6 +191,10 @@ a {
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.05;
+  /* Shrinks to the bar size; --hero-scale is the collapsed/expanded size ratio. */
+  transform: scale(calc(1 - var(--p) * (1 - var(--hero-scale, 1))));
+  transform-origin: center;
+  will-change: transform;
 }
 
 .hero__role {
@@ -177,7 +203,8 @@ a {
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.9;
+  /* Fades out during the first half of the collapse. */
+  opacity: calc(0.9 * max(0, 1 - var(--p) * 2.2));
 }
 
 /* ---------- Sections ---------- */
@@ -339,11 +366,11 @@ a {
 /* ---------- Theme toggle ---------- */
 .theme-toggle {
   position: fixed;
-  top: 1rem;
-  right: 1rem;
+  top: 8px;
+  right: 12px;
   z-index: 10;
-  width: 48px;
-  height: 48px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border: 1px solid rgb(255 255 255 / 0.18);

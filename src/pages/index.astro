@@ -103,6 +103,54 @@ const year = new Date().getFullYear();
   <footer class="footer">© {year} Marco Caruso</footer>
 </BaseLayout>
 
+<script is:inline>
+  // Collapsing header: maps scroll position to --p (0 expanded -> 1 collapsed) on the hero.
+  (function () {
+    var hero = document.querySelector('.hero');
+    var content = hero && hero.querySelector('.hero__content');
+    var name = hero && hero.querySelector('.hero__name');
+    if (!hero || !content || !name) return;
+
+    var range = 1;
+    var ticking = false;
+
+    function measure() {
+      // Read sizes in the expanded state.
+      hero.style.setProperty('--p', '0');
+      var heroH = hero.offsetHeight;
+      var barH = parseFloat(getComputedStyle(hero).getPropertyValue('--bar-h')) || 56;
+      var heroTop = hero.getBoundingClientRect().top;
+      var nameRect = name.getBoundingClientRect();
+      var nameCenter = nameRect.top - heroTop + nameRect.height / 2;
+      var collapsedFontPx = 20;
+      var fontPx = parseFloat(getComputedStyle(name).fontSize) || 40;
+      range = Math.max(1, heroH - barH);
+      // Name ends centered in the visible bar, which is the bottom barH px of the hero.
+      hero.style.setProperty('--hero-dy', heroH - barH / 2 - nameCenter + 'px');
+      hero.style.setProperty('--hero-scale', String(Math.min(1, collapsedFontPx / fontPx)));
+      update();
+    }
+
+    function update() {
+      ticking = false;
+      var p = Math.min(1, Math.max(0, window.scrollY / range));
+      hero.style.setProperty('--p', p.toFixed(4));
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  })();
+</script>
+
 <style is:global>
   .nowrap {
     white-space: nowrap;
