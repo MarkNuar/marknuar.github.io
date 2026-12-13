@@ -44,10 +44,6 @@ const path = SPRITE.flatMap((row, y) =>
 </button>
 
 <script>
-  // Fleet version: clicking/tapping a ship splits it into two. Every ship bursts into pixels after
-  // its own 5 bounces. The fleet is capped (MAX_SHIPS): once it has reached the cap, every further
-  // hit destroys a ship instead (for the rest of that game), so the screen can be cleared.
-  // The Launch button comes back once every ship is gone.
   const btn = document.querySelector<HTMLButtonElement>('[data-launch]');
 
   if (btn) {
@@ -57,21 +53,11 @@ const path = SPRITE.flatMap((row, y) =>
     const PX = 3; // screen pixels per sprite pixel
     const SPEED = 520; // px per second
     const MAX_BOUNCES = 5;
-    const MAX_SHIPS = 32;
-    const SPLIT_ANGLE = 28 * (Math.PI / 180); // children fly off ± this much from the heading
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const w = gridW * PX;
-    const h = gridH * PX;
-    const radius = Math.hypot(w, h) / 2;
+    let flying = false;
 
-    type Ship = { el: HTMLDivElement; sprite: SVGElement; x: number; y: number; vx: number; vy: number; bounces: number };
-    let ships: Ship[] = [];
-    let running = false;
-    let capped = false;
-    let last = 0;
-
-    const shipSvg = () =>
-      `<svg class="ship__sprite" width="${w}" height="${h}" viewBox="0 0 ${gridW} ${gridH}" ` +
+    const shipSvg = (cls: string) =>
+      `<svg class="${cls}" width="${gridW * PX}" height="${gridH * PX}" viewBox="0 0 ${gridW} ${gridH}" ` +
       `fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="${path}"/></svg>`;
 
     function explode(cx: number, cy: number, big = false) {
@@ -100,136 +86,119 @@ const path = SPRITE.flatMap((row, y) =>
       setTimeout(() => layer.remove(), 700);
     }
 
-    function place(s: Ship) {
-      const deg = (Math.atan2(s.vy, s.vx) * 180) / Math.PI + 90; // nose points along the motion
-      s.el.style.transform = `translate(${s.x}px, ${s.y}px) rotate(${deg}deg)`;
-    }
-
-    function spawn(cx: number, cy: number, angle: number, popIn: boolean): Ship {
-      const el = document.createElement('div');
-      el.className = 'ship';
-      el.innerHTML = shipSvg();
-      document.body.appendChild(el);
-      const sprite = el.firstElementChild as SVGElement;
-      if (popIn) {
-        sprite.animate([{ transform: 'scale(0.3)' }, { transform: 'scale(1)' }], { duration: 220, easing: 'ease-out' });
-      }
-      const s: Ship = { el, sprite, x: cx - w / 2, y: cy - h / 2, vx: Math.cos(angle) * SPEED, vy: Math.sin(angle) * SPEED, bounces: 0 };
-      ships.push(s);
-      place(s);
-      return s;
-    }
-
-    function remove(s: Ship, big: boolean) {
-      ships = ships.filter((o) => o !== s);
-      s.el.remove();
-      explode(s.x + w / 2, s.y + h / 2, big);
-      if (ships.length === 0) endGame();
-    }
-
-    function endGame() {
-      running = false;
-      window.removeEventListener('pointerdown', onPress, true);
-      setTimeout(() => btn!.classList.remove('is-launched'), 700);
-    }
-
-    function split(s: Ship) {
-      const cx = s.x + w / 2;
-      const cy = s.y + h / 2;
-      const heading = Math.atan2(s.vy, s.vx);
-      ships = ships.filter((o) => o !== s);
-      s.el.remove();
-      spawn(cx, cy, heading - SPLIT_ANGLE, true);
-      spawn(cx, cy, heading + SPLIT_ANGLE, true);
-    }
-
-    const swallowClick = (ev: Event) => {
-      ev.preventDefault();
-      ev.stopPropagation();
-    };
-
-    // Hit test against every ship's current centre, with a forgiving radius (bigger for fingers);
-    // handled before the page sees the press so nothing underneath gets clicked.
-    function onPress(e: PointerEvent) {
-      const reach = e.pointerType === 'touch' || e.pointerType === 'pen' ? 48 : 30;
-      let target: Ship | null = null;
-      let best = reach;
-      for (const s of ships) {
-        const d = Math.hypot(e.clientX - (s.x + w / 2), e.clientY - (s.y + h / 2));
-        if (d <= best) {
-          best = d;
-          target = s;
-        }
-      }
-      if (!target) return;
-      e.preventDefault();
-      e.stopPropagation();
-      window.addEventListener('click', swallowClick, { capture: true, once: true });
-      setTimeout(() => window.removeEventListener('click', swallowClick, true), 500);
-      if (!capped && ships.length + 1 <= MAX_SHIPS) {
-        split(target);
-        if (ships.length >= MAX_SHIPS) capped = true;
-      } else {
-        remove(target, true);
-      }
-    }
-
-    function step(now: number) {
-      if (!running) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      const maxCX = document.documentElement.clientWidth - radius;
-      const maxCY = window.innerHeight - radius;
-
-      for (const s of [...ships]) {
-        s.x += s.vx * dt;
-        s.y += s.vy * dt;
-        // Bounce on the ship's rotated size (half its diagonal around the centre), so no part
-        // of it ever leaves the screen whatever its heading.
-        const cx = s.x + w / 2;
-        const cy = s.y + h / 2;
-        let hit = false;
-        if ((cx <= radius && s.vx < 0) || (cx >= maxCX && s.vx > 0)) {
-          s.x = Math.max(radius, Math.min(maxCX, cx)) - w / 2;
-          s.vx = -s.vx;
-          hit = true;
-        }
-        if ((cy <= radius && s.vy < 0) || (cy >= maxCY && s.vy > 0)) {
-          s.y = Math.max(radius, Math.min(maxCY, cy)) - h / 2;
-          s.vy = -s.vy;
-          hit = true;
-        }
-        place(s);
-        if (hit) {
-          s.bounces++;
-          s.sprite.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 160 });
-          if (s.bounces >= MAX_BOUNCES) remove(s, false);
-        }
-      }
-      if (running) requestAnimationFrame(step);
+    function finish(cx: number, cy: number, big = false) {
+      explode(cx, cy, big);
+      setTimeout(() => {
+        btn!.classList.remove('is-launched');
+        flying = false;
+      }, 700);
     }
 
     btn.addEventListener('click', () => {
-      if (running || btn.classList.contains('is-launched')) return;
+      if (flying) return;
+      flying = true;
+
       // Drop focus so the button comes back looking untouched, like the other buttons.
       btn.blur();
       const r = btn.getBoundingClientRect();
+      const w = gridW * PX;
+      const h = gridH * PX;
       btn.classList.add('is-launched');
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
 
       if (reduceMotion) {
-        explode(cx, cy);
-        setTimeout(() => btn.classList.remove('is-launched'), 700);
+        finish(r.left + r.width / 2, r.top + r.height / 2);
         return;
       }
 
+      const ship = document.createElement('div');
+      ship.className = 'ship';
+      ship.innerHTML = shipSvg('ship__sprite');
+      document.body.appendChild(ship);
+      const sprite = ship.firstElementChild as SVGElement;
+      sprite.animate([{ transform: 'scale(0.3)' }, { transform: 'scale(1)' }], {
+        duration: 220,
+        easing: 'ease-out',
+      });
+
+      let x = r.left + r.width / 2 - w / 2;
+      let y = r.top + r.height / 2 - h / 2;
       // Head upwards at a random angle between 30° and 150°.
-      spawn(cx, cy, (-30 - Math.random() * 120) * (Math.PI / 180), true);
-      running = true;
-      capped = false;
-      last = performance.now();
+      const angle = (-30 - Math.random() * 120) * (Math.PI / 180);
+      let vx = Math.cos(angle) * SPEED;
+      let vy = Math.sin(angle) * SPEED;
+      let bounces = 0;
+      let last = performance.now();
+      const radius = Math.hypot(w, h) / 2;
+
+      const place = () => {
+        const deg = (Math.atan2(vy, vx) * 180) / Math.PI + 90; // nose points along the motion
+        ship.style.transform = `translate(${x}px, ${y}px) rotate(${deg}deg)`;
+      };
+      place();
+
+      // Shooting it down: a click (mouse) or tap (finger) on the ship destroys it early.
+      // Checked against the ship's current centre with a forgiving radius (bigger for fingers),
+      // handled before the page sees the press so nothing underneath gets clicked.
+      let done = false;
+      const destroy = (big: boolean) => {
+        if (done) return;
+        done = true;
+        window.removeEventListener('pointerdown', onPress, true);
+        ship.remove();
+        finish(x + w / 2, y + h / 2, big);
+      };
+      const swallowClick = (ev: Event) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+      };
+      const onPress = (e: PointerEvent) => {
+        const reach = e.pointerType === 'touch' || e.pointerType === 'pen' ? 48 : 30;
+        if (Math.hypot(e.clientX - (x + w / 2), e.clientY - (y + h / 2)) > reach) return;
+        e.preventDefault();
+        e.stopPropagation();
+        window.addEventListener('click', swallowClick, { capture: true, once: true });
+        setTimeout(() => window.removeEventListener('click', swallowClick, true), 500);
+        destroy(true);
+      };
       window.addEventListener('pointerdown', onPress, true);
+
+      const step = (now: number) => {
+        if (done) return;
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        x += vx * dt;
+        y += vy * dt;
+
+        // Bounce on the ship's rotated size (half its diagonal around the center), so no part of
+        // it ever leaves the screen whatever its heading.
+        const cx = x + w / 2;
+        const cy = y + h / 2;
+        const minC = radius;
+        const maxCX = document.documentElement.clientWidth - radius;
+        const maxCY = window.innerHeight - radius;
+        let hit = false;
+        if ((cx <= minC && vx < 0) || (cx >= maxCX && vx > 0)) {
+          x = Math.max(minC, Math.min(maxCX, cx)) - w / 2;
+          vx = -vx;
+          hit = true;
+        }
+        if ((cy <= minC && vy < 0) || (cy >= maxCY && vy > 0)) {
+          y = Math.max(minC, Math.min(maxCY, cy)) - h / 2;
+          vy = -vy;
+          hit = true;
+        }
+        place();
+
+        if (hit) {
+          bounces++;
+          sprite.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 160 });
+          if (bounces >= MAX_BOUNCES) {
+            destroy(false);
+            return;
+          }
+        }
+        requestAnimationFrame(step);
+      };
       requestAnimationFrame(step);
     });
   }

@@ -93,10 +93,6 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      (touch/pen) of its centre destroys it with a bigger burst. Handled by a capture-phase
      `pointerdown` listener (the following click is swallowed so nothing under the ship is clicked;
      presses elsewhere pass through). `.ship` has a padded hover area with the green hand cursor.
-     PR #27 (experimental, Marco may want it reverted → `git revert` the PR #27 merge commit to get
-     back the #22 shoot-down behaviour): a hit SPLITS the ship into two (children fly off ±28° from
-     its heading, each with its own 5-bounce life) instead of destroying it. Fleet cap 32 ships; once
-     reached, every further hit in that game destroys a ship. The button returns when all are gone.
 - Responsive, accessible (alt text, contrast), light page weight. Self-host fonts or use system fonts.
 - **Zoom disabled on mobile (Marco's request):** viewport meta `maximum-scale=1, user-scalable=no`,
   `touch-action: pan-x pan-y` on `html` (no pinch/double-tap zoom, scrolling still works), and a
