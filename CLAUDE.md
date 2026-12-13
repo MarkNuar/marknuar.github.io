@@ -68,6 +68,11 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      setting, not the site toggle). PR #23: no static metas any more — the head theme script inserts
      ONE `theme-color` meta for the active site theme while parsing, and `__setThemeColor` replaces
      the element on toggle. A `<noscript>` keeps the media-based pair for no-JS.
+     Safari also ignores the replaced element, so PR #24: on iOS/iPadOS only
+     (`CSS.supports('-webkit-touch-callout','none')`) the theme toggle saves the theme + scrollY
+     (`sessionStorage['theme-reload-y']`) and reloads; on load the head script sets
+     `window.goatcounter = {no_onload: true}` (no extra pageview) and the body script restores the
+     scroll position. Other browsers switch live without reloading.
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
