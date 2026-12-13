@@ -54,6 +54,11 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      the top half of the page, `--md-surface` when `html.canvas-bottom` (toggled in `BaseLayout.astro`
      once scrolled past half the page); `<body>` paints the visible page background, so the page
      itself is unaffected. `theme-color` is `#000000`.
+     That alone did NOT fix Safari: iOS 26 Safari fills its status-bar area with the colour of a solid
+     bar fixed to the top edge, else shows a frosted blur (white in light mode). Since the header
+     isn't sticky on iOS, PR #19 adds `.top-edge` (iOS only): a 6px `position: fixed` strip at the top,
+     above the header, whose colour follows the header's top edge via a scroll-driven animation
+     (`--hero-bg` → `--hero-cap`). Don't remove it or make it non-fixed.
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
