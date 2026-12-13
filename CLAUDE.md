@@ -62,7 +62,9 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      **Dark mode header (PR #20):** one solid colour `#0b0f0f` for the whole header (`--hero-bg` =
      `--hero-cap`, overlays transparent) — the collapsed-bar colour — so Safari's status-bar area,
      extended from `.top-edge`, always matches the bar. `theme-color` follows the active theme via
-     `window.__setThemeColor` in `BaseLayout.astro` (#000000 light, #0b0f0f dark).
+     `window.__setThemeColor` in `BaseLayout.astro` (#000000 light, #0b0f0f dark). PR #21: both values
+     are written in the HTML as two `theme-color` metas with `prefers-color-scheme` media (Safari used
+     the parsed #000000 in dark mode); the script sets both to the active theme's colour on toggle.
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color

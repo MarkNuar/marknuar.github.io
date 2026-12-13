@@ -28,7 +28,10 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#000000" />
+    <!-- Browser UI tint = header colour. Both values are in the HTML (Safari uses the parsed
+         value for its top area); the script below keeps them in sync with the theme toggle. -->
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0f0f" media="(prefers-color-scheme: dark)" />
 
     <!-- Apply the saved (or OS) theme before first paint to avoid a flash. -->
     <script is:inline>
@@ -43,8 +46,11 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
         document.documentElement.setAttribute('data-theme', theme);
         // Browser UI tint follows the header colour of the active theme (see --hero-bg).
         window.__setThemeColor = function (t) {
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', t === 'dark' ? '#0b0f0f' : '#000000');
+          var c = t === 'dark' ? '#0b0f0f' : '#000000';
+          // Set both (light/dark media) so a manually chosen theme wins over the OS setting.
+          document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+            m.setAttribute('content', c);
+          });
         };
         window.__setThemeColor(theme);
       })();
