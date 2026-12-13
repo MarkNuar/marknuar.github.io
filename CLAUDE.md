@@ -59,6 +59,10 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      isn't sticky on iOS, PR #19 adds `.top-edge` (iOS only): a 6px `position: fixed` strip at the top,
      above the header, whose colour follows the header's top edge via a scroll-driven animation
      (`--hero-bg` → `--hero-cap`). Don't remove it or make it non-fixed.
+     **Dark mode header (PR #20):** one solid colour `#0b0f0f` for the whole header (`--hero-bg` =
+     `--hero-cap`, overlays transparent) — the collapsed-bar colour — so Safari's status-bar area,
+     extended from `.top-edge`, always matches the bar. `theme-color` follows the active theme via
+     `window.__setThemeColor` in `BaseLayout.astro` (#000000 light, #0b0f0f dark).
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
