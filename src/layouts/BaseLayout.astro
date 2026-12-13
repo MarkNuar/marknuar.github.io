@@ -41,6 +41,12 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.setAttribute('data-theme', theme);
+        // Browser UI tint follows the header colour of the active theme (see --hero-bg).
+        window.__setThemeColor = function (t) {
+          var m = document.querySelector('meta[name="theme-color"]');
+          if (m) m.setAttribute('content', t === 'dark' ? '#0b0f0f' : '#000000');
+        };
+        window.__setThemeColor(theme);
       })();
     </script>
 
@@ -75,6 +81,7 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
         btn.addEventListener('click', function () {
           var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           root.setAttribute('data-theme', next);
+          window.__setThemeColor && window.__setThemeColor(next);
           try {
             localStorage.setItem('theme', next);
           } catch (e) {}
@@ -110,6 +117,7 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
           } catch (err) {}
           if (saved) return;
           root.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+          window.__setThemeColor && window.__setThemeColor(e.matches ? 'dark' : 'light');
           label();
         });
       })();
