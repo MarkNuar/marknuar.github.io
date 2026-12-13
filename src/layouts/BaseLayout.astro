@@ -51,8 +51,8 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
         // Browser UI tint follows the header colour of the active theme (see --hero-bg).
         // iOS/iPadOS: NO theme-color at all. iOS Safari reads theme-color only at page load (and
         // ignores later changes), but without one it takes its top-area colour from the fixed
-        // .top-edge strip, which follows the theme instantly. After a theme change the scroll
-        // position is nudged by 1px and back so Safari re-samples that colour right away.
+        // .top-edge strip, which follows the theme instantly. After a theme change the strip is
+        // replaced and the scroll position nudged by 1px and back so Safari re-samples it.
         // Other browsers: one theme-color meta, replaced on every change (updates live).
         var ios = !!(window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none'));
         window.__setThemeColor = function (t, initial) {
@@ -61,11 +61,16 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
           });
           if (ios) {
             if (!initial) {
+              // Swap in a fresh strip so Safari treats it as a new fixed bar and re-samples it.
+              var edge = document.querySelector('.top-edge');
+              if (edge) edge.replaceWith(edge.cloneNode(true));
               requestAnimationFrame(function () {
-                var dir = window.scrollY > 0 ? -1 : 1;
-                window.scrollBy(0, dir);
+                // Instant (the page uses smooth scrolling) and back to the exact same position.
+                var y0 = window.scrollY;
+                var dir = y0 > 0 ? -1 : 1;
+                window.scrollTo({ top: y0 + dir, behavior: 'instant' });
                 requestAnimationFrame(function () {
-                  window.scrollBy(0, -dir);
+                  window.scrollTo({ top: y0, behavior: 'instant' });
                 });
               });
             }

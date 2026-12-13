@@ -57,8 +57,11 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      That alone did NOT fix Safari: iOS 26 Safari fills its status-bar area with the colour of a solid
      bar fixed to the top edge, else shows a frosted blur (white in light mode). Since the header
      isn't sticky on iOS, PR #19 adds `.top-edge` (iOS only): a 6px `position: fixed` strip at the top,
-     above the header, whose colour follows the header's top edge via a scroll-driven animation
-     (`--hero-bg` → `--hero-cap`). Don't remove it or make it non-fixed.
+     above the header. Don't remove it or make it non-fixed. Its colour is a PLAIN
+     `background-color: var(--hero-cap)` (PR #26) — not animated: iOS WebKit keeps colours an
+     animation resolved from var() at load, so the earlier scroll-driven colour animation kept the
+     old theme's colour after toggling. On toggle the strip element is also replaced (fresh fixed
+     bar for Safari to sample) and the page scrolls 1px and back instantly.
      **Dark mode header (PR #20):** one solid colour `#0b0f0f` for the whole header (`--hero-bg` =
      `--hero-cap`, overlays transparent) — the collapsed-bar colour — so Safari's status-bar area,
      extended from `.top-edge`, always matches the bar. `theme-color` follows the active theme via

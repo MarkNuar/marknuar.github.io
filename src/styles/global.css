@@ -381,20 +381,10 @@ a {
  * top edge of the page; without one it shows its own frosted blur (white in light mode). Since the
  * header is not sticky on iOS (see ios-pin above), this thin fixed strip gives Safari that bar.
  * It sits over the top of the header, which is always there (expanded or pinned), so it can't be
- * seen; its colour follows the header's top edge (black when expanded, the bar colour when
- * collapsed). Above the header so Safari's sampling finds it; it only covers the top 6px.
+ * seen; its colour is the bar colour of the active theme (black light, #0b0f0f dark). Above the header so Safari's sampling finds it; it only covers the top 6px.
  */
 .top-edge {
   display: none;
-}
-
-@keyframes top-edge-color {
-  from {
-    background-color: var(--hero-bg);
-  }
-  to {
-    background-color: var(--hero-cap);
-  }
 }
 
 @supports (-webkit-touch-callout: none) {
@@ -406,17 +396,10 @@ a {
     right: 0;
     z-index: 6;
     height: 6px;
-    background-color: var(--hero-bg);
-  }
-}
-
-@supports (animation-timeline: scroll()) and (-webkit-touch-callout: none) {
-  .top-edge {
-    --hero-h: clamp(240px, 46.5svh, 465px);
-    --bar-h: 56px;
-    animation: top-edge-color linear both;
-    animation-timeline: scroll(root block);
-    animation-range: 0px calc(var(--hero-h) - var(--bar-h));
+    /* Plain colour, NOT animated: iOS WebKit keeps the colours an animation resolved from var()
+       at load, so an animated strip kept the old theme's colour after toggling (#26). The bar
+       colour equals the expanded header's top colour in both themes, so no animation is needed. */
+    background-color: var(--hero-cap);
   }
 }
 
