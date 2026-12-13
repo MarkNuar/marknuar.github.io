@@ -48,29 +48,35 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.setAttribute('data-theme', theme);
-        // iOS theme switch reloads the page (see the toggle script): don't count that reload as a
-        // pageview, and remember where to scroll back to.
-        try {
-          var y = sessionStorage.getItem('theme-reload-y');
-          if (y !== null) {
-            sessionStorage.removeItem('theme-reload-y');
-            window.__themeReloadY = Number(y) || 0;
-            window.goatcounter = { no_onload: true };
-          }
-        } catch (e) {}
-        // Browser UI tint follows the header colour of the active theme (see --hero-bg). The
-        // meta is replaced (not edited) on every change, so browsers that only react to a new
-        // theme-color element still pick it up.
-        window.__setThemeColor = function (t) {
+        // Browser UI tint follows the header colour of the active theme (see --hero-bg).
+        // iOS/iPadOS: NO theme-color at all. iOS Safari reads theme-color only at page load (and
+        // ignores later changes), but without one it takes its top-area colour from the fixed
+        // .top-edge strip, which follows the theme instantly. After a theme change the scroll
+        // position is nudged by 1px and back so Safari re-samples that colour right away.
+        // Other browsers: one theme-color meta, replaced on every change (updates live).
+        var ios = !!(window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none'));
+        window.__setThemeColor = function (t, initial) {
           document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
             m.remove();
           });
+          if (ios) {
+            if (!initial) {
+              requestAnimationFrame(function () {
+                var dir = window.scrollY > 0 ? -1 : 1;
+                window.scrollBy(0, dir);
+                requestAnimationFrame(function () {
+                  window.scrollBy(0, -dir);
+                });
+              });
+            }
+            return;
+          }
           var m = document.createElement('meta');
           m.name = 'theme-color';
           m.content = t === 'dark' ? '#0b0f0f' : '#000000';
           document.head.appendChild(m);
         };
-        window.__setThemeColor(theme);
+        window.__setThemeColor(theme, true);
       })();
     </script>
 
@@ -94,13 +100,6 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
     <script is:inline>
       (function () {
         var root = document.documentElement;
-        if (typeof window.__themeReloadY === 'number') {
-          if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-          window.scrollTo(0, window.__themeReloadY);
-          window.addEventListener('load', function () {
-            window.scrollTo(0, window.__themeReloadY);
-          });
-        }
         var btn = document.querySelector('.theme-toggle');
         if (!btn) return;
         function label() {
@@ -113,16 +112,6 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
           var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
           root.setAttribute('data-theme', next);
           window.__setThemeColor && window.__setThemeColor(next);
-          // iOS Safari only reads theme-color (its top-area colour) when the page loads, so on
-          // iOS/iPadOS reload in the new theme and come back to the same scroll position.
-          if (window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none')) {
-            try {
-              localStorage.setItem('theme', next);
-              sessionStorage.setItem('theme-reload-y', String(window.scrollY));
-              location.reload();
-              return;
-            } catch (e) {}
-          }
           try {
             localStorage.setItem('theme', next);
           } catch (e) {}

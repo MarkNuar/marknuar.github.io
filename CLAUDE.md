@@ -63,16 +63,13 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      `--hero-cap`, overlays transparent) — the collapsed-bar colour — so Safari's status-bar area,
      extended from `.top-edge`, always matches the bar. `theme-color` follows the active theme via
      `window.__setThemeColor` in `BaseLayout.astro` (#000000 light, #0b0f0f dark).
-     iOS Safari takes its top-area colour from `theme-color` as present at load and ignores later
-     attribute edits (#20: always the static black; #21: media metas → followed the PHONE's light/dark
-     setting, not the site toggle). PR #23: no static metas any more — the head theme script inserts
-     ONE `theme-color` meta for the active site theme while parsing, and `__setThemeColor` replaces
-     the element on toggle. A `<noscript>` keeps the media-based pair for no-JS.
-     Safari also ignores the replaced element, so PR #24: on iOS/iPadOS only
-     (`CSS.supports('-webkit-touch-callout','none')`) the theme toggle saves the theme + scrollY
-     (`sessionStorage['theme-reload-y']`) and reloads; on load the head script sets
-     `window.goatcounter = {no_onload: true}` (no extra pageview) and the body script restores the
-     scroll position. Other browsers switch live without reloading.
+     iOS Safari: with a fixed bar at the top edge (`.top-edge`), it colours its top area with
+     `theme-color` if present — read ONLY at page load, later changes/replacements ignored (#20–#23)
+     — otherwise with the fixed bar's own colour. PR #25 (replaces the reload-on-toggle of #24): on
+     iOS/iPadOS NO `theme-color` meta is set at all, so Safari follows `.top-edge`, whose colour
+     changes with the theme instantly; after a theme change the page scrolls 1px and back so Safari
+     re-samples. Other browsers: the head script inserts ONE `theme-color` for the active site theme
+     and `__setThemeColor` replaces it on toggle. `<noscript>` keeps a media-based pair.
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
