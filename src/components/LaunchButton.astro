@@ -60,18 +60,18 @@ const path = SPRITE.flatMap((row, y) =>
       `<svg class="${cls}" width="${gridW * PX}" height="${gridH * PX}" viewBox="0 0 ${gridW} ${gridH}" ` +
       `fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="${path}"/></svg>`;
 
-    function explode(cx: number, cy: number) {
+    function explode(cx: number, cy: number, big = false) {
       const layer = document.createElement('div');
       layer.className = 'ship-burst';
       layer.style.left = `${cx}px`;
       layer.style.top = `${cy}px`;
       document.body.appendChild(layer);
-      const count = 14;
+      const count = big ? 22 : 14;
       for (let i = 0; i < count; i++) {
         const bit = document.createElement('span');
         layer.appendChild(bit);
         const a = (i / count) * Math.PI * 2 + Math.random() * 0.4;
-        const d = 28 + Math.random() * 34;
+        const d = (big ? 36 : 28) + Math.random() * (big ? 46 : 34);
         bit.animate(
           [
             { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
@@ -86,8 +86,8 @@ const path = SPRITE.flatMap((row, y) =>
       setTimeout(() => layer.remove(), 700);
     }
 
-    function finish(cx: number, cy: number) {
-      explode(cx, cy);
+    function finish(cx: number, cy: number, big = false) {
+      explode(cx, cy, big);
       setTimeout(() => {
         btn!.classList.remove('is-launched');
         flying = false;
@@ -136,7 +136,34 @@ const path = SPRITE.flatMap((row, y) =>
       };
       place();
 
+      // Shooting it down: a click (mouse) or tap (finger) on the ship destroys it early.
+      // Checked against the ship's current centre with a forgiving radius (bigger for fingers),
+      // handled before the page sees the press so nothing underneath gets clicked.
+      let done = false;
+      const destroy = (big: boolean) => {
+        if (done) return;
+        done = true;
+        window.removeEventListener('pointerdown', onPress, true);
+        ship.remove();
+        finish(x + w / 2, y + h / 2, big);
+      };
+      const swallowClick = (ev: Event) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+      };
+      const onPress = (e: PointerEvent) => {
+        const reach = e.pointerType === 'touch' || e.pointerType === 'pen' ? 48 : 30;
+        if (Math.hypot(e.clientX - (x + w / 2), e.clientY - (y + h / 2)) > reach) return;
+        e.preventDefault();
+        e.stopPropagation();
+        window.addEventListener('click', swallowClick, { capture: true, once: true });
+        setTimeout(() => window.removeEventListener('click', swallowClick, true), 500);
+        destroy(true);
+      };
+      window.addEventListener('pointerdown', onPress, true);
+
       const step = (now: number) => {
+        if (done) return;
         const dt = Math.min(0.05, (now - last) / 1000);
         last = now;
         x += vx * dt;
@@ -166,8 +193,7 @@ const path = SPRITE.flatMap((row, y) =>
           bounces++;
           sprite.animate([{ opacity: 0.25 }, { opacity: 1 }], { duration: 160 });
           if (bounces >= MAX_BOUNCES) {
-            ship.remove();
-            finish(x + w / 2, y + h / 2);
+            destroy(false);
             return;
           }
         }
