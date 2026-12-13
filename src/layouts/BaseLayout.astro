@@ -28,10 +28,14 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <!-- Browser UI tint = header colour. Both values are in the HTML (Safari uses the parsed
-         value for its top area); the script below keeps them in sync with the theme toggle. -->
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b0f0f" media="(prefers-color-scheme: dark)" />
+    <!-- Browser UI tint (theme-color) = header colour of the ACTIVE site theme: #000000 light,
+         #0b0f0f dark. iOS Safari uses the value present while the page loads for its top area
+         and ignores later attribute edits, so the script below inserts the right one during
+         parsing (it knows the saved/OS theme). Without JS, these media-based values apply. -->
+    <noscript>
+      <meta name="theme-color" content="#000000" media="(prefers-color-scheme: light)" />
+      <meta name="theme-color" content="#0b0f0f" media="(prefers-color-scheme: dark)" />
+    </noscript>
 
     <!-- Apply the saved (or OS) theme before first paint to avoid a flash. -->
     <script is:inline>
@@ -44,13 +48,17 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
           theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         document.documentElement.setAttribute('data-theme', theme);
-        // Browser UI tint follows the header colour of the active theme (see --hero-bg).
+        // Browser UI tint follows the header colour of the active theme (see --hero-bg). The
+        // meta is replaced (not edited) on every change, so browsers that only react to a new
+        // theme-color element still pick it up.
         window.__setThemeColor = function (t) {
-          var c = t === 'dark' ? '#0b0f0f' : '#000000';
-          // Set both (light/dark media) so a manually chosen theme wins over the OS setting.
           document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
-            m.setAttribute('content', c);
+            m.remove();
           });
+          var m = document.createElement('meta');
+          m.name = 'theme-color';
+          m.content = t === 'dark' ? '#0b0f0f' : '#000000';
+          document.head.appendChild(m);
         };
         window.__setThemeColor(theme);
       })();
