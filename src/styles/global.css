@@ -25,7 +25,13 @@
   --content-width: 960px;
   font-family: Roboto, system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--md-on-surface);
-  background: var(--md-surface);
+  /*
+   * Page "canvas" colour (what Safari shows behind its status bar and in overscroll areas).
+   * Top half of the page: the header colour, so Safari's top area matches the bar with the name.
+   * Bottom half (html.canvas-bottom, toggled in BaseLayout.astro): the page colour, so bouncing
+   * past the footer stays light. The visible page is painted by <body>, so it doesn't change.
+   */
+  background: var(--hero-bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -105,8 +111,13 @@ html {
   }
 }
 
+:root.canvas-bottom {
+  background: var(--md-surface);
+}
+
 body {
   margin: 0;
+  min-height: 100vh;
   line-height: 1.6;
   background: var(--md-surface);
   color: var(--md-on-surface);
