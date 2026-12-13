@@ -28,7 +28,7 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0b0f14" />
+    <meta name="theme-color" content="#000000" />
 
     <!-- Apply the saved (or OS) theme before first paint to avoid a flash. -->
     <script is:inline>
@@ -80,6 +80,21 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
           } catch (e) {}
           label();
         });
+        // Page canvas colour: header colour in the top half of the page, page colour in the bottom
+        // half (see :root in global.css). Only toggles a class when crossing the middle.
+        var canvasBottom = null;
+        function updateCanvas() {
+          var max = root.scrollHeight - window.innerHeight;
+          var bottom = max > 0 && window.scrollY > max / 2;
+          if (bottom !== canvasBottom) {
+            canvasBottom = bottom;
+            root.classList.toggle('canvas-bottom', bottom);
+          }
+        }
+        updateCanvas();
+        window.addEventListener('scroll', updateCanvas, { passive: true });
+        window.addEventListener('resize', updateCanvas);
+
         // Block pinch-zoom in Safari (it ignores user-scalable=no); no-op elsewhere.
         ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (type) {
           document.addEventListener(type, function (e) {

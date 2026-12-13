@@ -49,6 +49,11 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      scroll-driven `translate` (`hero-pin`, range `hero-h − bar-h` → `--pin-end`) cancels the scroll
      once collapsed. `--pin-end` = max scroll, measured in `index.astro` (resize/load/ResizeObserver);
      the mapping stays exact even if it's off. Other browsers keep native `position: sticky`.
+     **Safari top area / canvas colour (PR #18):** Safari fills its status-bar area and overscroll
+     with the page canvas colour (the `html` background). `:root` background = `--hero-bg` (black) in
+     the top half of the page, `--md-surface` when `html.canvas-bottom` (toggled in `BaseLayout.astro`
+     once scrolled past half the page); `<body>` paints the visible page background, so the page
+     itself is unaffected. `theme-color` is `#000000`.
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
