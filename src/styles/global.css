@@ -385,8 +385,12 @@ a {
   }
 
   /* A sticky toggle inside the translated header would get the scroll twice, so on iOS it is
-     positioned absolutely and follows with a scroll-driven translate (no mouse, so no jitter). */
+     positioned absolutely and follows with a scroll-driven translate (no mouse, so no jitter).
+     grid-area: auto, so its containing block is the header's padding box (top = above the black
+     cap); in grid area 1/1 (see `.hero > *`) the offset would start below the cap, pushing the
+     button 100vh down. */
   .hero .theme-toggle {
+    grid-area: auto;
     position: absolute;
     top: calc(var(--cap-h) + 8px);
     right: 12px;
