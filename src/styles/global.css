@@ -281,13 +281,19 @@ a {
   }
 }
 
+/* The subtitle fades its text colour, not its opacity. Safari runs scroll-driven opacity/transform
+   animations on its scrolling thread, and when the mouse moves during the scroll the main thread
+   overwrites them with stale values; an opacity left that way kept the subtitle faintly visible
+   under the collapsed bar until the next scroll. A colour animation is resolved on the main thread
+   only, so it always ends at the right value. (Reproduced in Safari 27 with real input; the
+   remaining slight jitter of the name while the mouse moves comes from the same Safari behaviour.) */
 @keyframes hero-role-fade {
   0% {
-    opacity: 0.9;
+    color: rgb(255 255 255 / 0.9);
   }
   45%,
   100% {
-    opacity: 0;
+    color: rgb(255 255 255 / 0);
   }
 }
 
@@ -332,6 +338,9 @@ a {
 
   .hero__role {
     animation-name: hero-role-fade;
+    /* The fade is in the colour (see hero-role-fade), so the fallback's opacity is not used. */
+    opacity: 1;
+    will-change: auto;
   }
 
   .hero::before {
