@@ -81,7 +81,9 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      An opacity left stale kept "GAME DEVELOPER" faintly visible under the collapsed bar; a colour
      animation is main-thread only and always ends right. The same Safari behaviour makes the name
      jitter slightly while the mouse moves — not fixable from the page (tried: no `will-change`,
-     constant keyframes, JS-driven `--p`, removing scroll/gesture listeners, system cursor).
+     constant keyframes, JS-driven `--p`, removing scroll/gesture listeners, system cursor; and in
+     the toggle PR, desktop-Safari-only: a scroll-animated registered `@property --p` driving the
+     static transforms — still jittered; `animation-composition: add` on the name — jittered more).
      Also tried and rejected by Marco: making the name `position: sticky` (scrolls up with the
      page and pins in the bar halfway through the collapse) — it removes the jitter but changes
      the motion. Keep the gliding name; don't reintroduce the sticky name unless he asks.
