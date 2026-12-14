@@ -193,6 +193,12 @@ a {
   text-align: center;
 }
 
+/* The content and the theme toggle share the header's single grid cell (the toggle sits in its
+   top-right corner, see .theme-toggle). */
+.hero > * {
+  grid-area: 1 / 1;
+}
+
 /* Soft shadow under the bar; only its opacity changes (cheap, no repaint of a box-shadow). */
 .hero::before {
   content: '';
@@ -319,8 +325,7 @@ a {
   .hero__content,
   .hero__name,
   .hero__role,
-  .hero::before,
-  .hero .theme-toggle {
+  .hero::before {
     animation-duration: auto;
     animation-timing-function: linear;
     animation-fill-mode: both;
@@ -345,10 +350,6 @@ a {
 
   .hero::before {
     animation-name: hero-shadow-in;
-  }
-
-  .hero .theme-toggle {
-    animation-name: hero-toggle-follow;
   }
 }
 
@@ -381,6 +382,21 @@ a {
     animation-fill-mode: both;
     animation-timeline: scroll(root block);
     animation-range: calc(var(--hero-h) - var(--bar-h)) var(--pin-end, 100000px);
+  }
+
+  /* A sticky toggle inside the translated header would get the scroll twice, so on iOS it is
+     positioned absolutely and follows with a scroll-driven translate (no mouse, so no jitter). */
+  .hero .theme-toggle {
+    position: absolute;
+    top: calc(var(--cap-h) + 8px);
+    right: 12px;
+    margin: 0;
+    animation-name: hero-toggle-follow;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(root block);
+    animation-range: 0px calc(var(--hero-h) - var(--bar-h));
   }
 }
 /* ios-pin:end */
@@ -637,17 +653,20 @@ a {
 /* ---------- Theme toggle ---------- */
 /*
  * The toggle sits inside the sticky header (not position: fixed), so mobile Safari's top-bar
- * color extension during overscroll can't paint over it. While the header scrolls up, the toggle
- * is shifted down by the same amount (`translate`, driven by the same scroll timeline as the
- * name), so it stays 8px from the top of the viewport. `translate` is separate from `transform`,
- * so the hover scale still works.
+ * color extension during overscroll can't paint over it. It is itself `position: sticky` within
+ * the header, so it stays 8px from the top of the viewport while the header collapses. Native
+ * sticky is moved by the browser's scrolling thread: a scroll-driven `translate` jittered in
+ * desktop Safari when the mouse moved during the scroll (the main thread wrote back stale values).
+ * The header's content box never ends above 56px (the bar), so the 40px button at 8px always fits.
+ * iOS keeps a scroll-driven translate instead (see "ios-pin").
  */
 .theme-toggle {
-  position: absolute;
-  top: calc(var(--cap-h) + 8px);
-  right: 12px;
+  position: sticky;
+  top: 8px;
+  align-self: start;
+  justify-self: end;
+  margin: 8px 12px 0 0;
   z-index: 2;
-  translate: 0 calc(var(--p) * (var(--hero-h) - var(--bar-h)));
   width: 40px;
   height: 40px;
   display: grid;

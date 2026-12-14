@@ -87,8 +87,13 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      the motion. Keep the gliding name; don't reintroduce the sticky name unless he asks.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
-     extension painted over a fixed button during overscroll at the top. It follows the header with
-     a scroll-driven `translate` (keeps 8px from the viewport top); `transform` is left for hover.
+     extension painted over a fixed button during overscroll at the top. It is itself
+     `position: sticky; top: 8px` inside the header (header children share one grid cell; the toggle
+     sits top-right), so it stays 8px from the viewport top. Native sticky is moved by Safari's
+     scrolling thread and doesn't jitter; the earlier scroll-driven `translate` did when the mouse
+     moved (same Safari behaviour as above). iOS (ios-pin block) keeps the absolute position + scroll-driven
+     `translate` (`hero-toggle-follow`), since a sticky toggle in the translated header would get the
+     scroll twice. `transform` is left for hover.
   2. **Short description:** "Hi, I am Marco, Game Developer & Computer Science Engineer."
      followed by section heading "A collection of my works".
   3. **Projects:** stacked vertically, one card per project (image, title, description, link buttons).
