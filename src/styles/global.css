@@ -402,29 +402,41 @@ a {
 /* ios-pin:end */
 
 /*
- * iOS Safari (26+) fills its status-bar area with the colour of a solid bar that is fixed to the
- * top edge of the page; without one it shows its own frosted blur (white in light mode). Since the
- * header is not sticky on iOS (see ios-pin above), this thin fixed strip gives Safari that bar.
- * It sits over the top of the header, which is always there (expanded or pinned), so it can't be
- * seen; its colour is the bar colour of the active theme (black light, #0b0f0f dark). Above the header so Safari's sampling finds it; it only covers the top 6px.
+ * Safari 26+ (iOS and desktop) ignores theme-color: it tints its status-bar area / toolbar with the
+ * colour of a solid bar fixed to the top edge of the page; without one it shows its own
+ * see-through glass or frosted blur. The header is not sticky on iOS (see ios-pin above), and on
+ * desktop Safari the sticky header (gradient background, not yet stuck at load) is not used either,
+ * so this thin fixed strip gives Safari that bar. It sits over the top of the header, which is
+ * always there (expanded or collapsed), so it can't be seen; its colour is the bar colour of the
+ * active theme (black light, #0b0f0f dark). Above the header so Safari's sampling finds it; it only
+ * covers the top 6px (the theme toggle starts at 8px). Desktop Safari: html.safari-desktop, set by
+ * the head script in BaseLayout.astro.
  */
 .top-edge {
   display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  height: 6px;
+  /* Plain colour, NOT animated: iOS WebKit keeps the colours an animation resolved from var()
+     at load, so an animated strip kept the old theme's colour after toggling (#26). The bar
+     colour equals the expanded header's top colour in both themes, so no animation is needed. */
+  background-color: var(--hero-cap);
+}
+
+/* Desktop Safari locks the toolbar colour it sampled once the page has been clicked or scrolled,
+   until reload: after a theme toggle the strip changes colour with the header (no visible line),
+   but the toolbar keeps the load-time theme's colour until the next load. (A replaced or hidden
+   strip made the toolbar see-through, so the same strip is kept.) */
+html.safari-desktop .top-edge {
+  display: block;
 }
 
 @supports (-webkit-touch-callout: none) {
   .top-edge {
     display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 6;
-    height: 6px;
-    /* Plain colour, NOT animated: iOS WebKit keeps the colours an animation resolved from var()
-       at load, so an animated strip kept the old theme's colour after toggling (#26). The bar
-       colour equals the expanded header's top colour in both themes, so no animation is needed. */
-    background-color: var(--hero-cap);
   }
 }
 

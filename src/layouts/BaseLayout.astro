@@ -53,14 +53,22 @@ const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
         // ignores later changes), but without one it takes its top-area colour from the fixed
         // .top-edge strip, which follows the theme instantly. After a theme change the strip is
         // replaced and the scroll position nudged by 1px and back so Safari re-samples it.
+        // Desktop Safari (26+) ignores theme-color and tints its toolbar from a fixed bar at the
+        // top edge, so it gets the same strip (html.safari-desktop shows it). After the page is
+        // clicked or scrolled it locks the toolbar colour until reload, so nothing is done on theme
+        // change there: the toolbar keeps the load-time colour (see "top-edge" in global.css).
         // Other browsers: one theme-color meta, replaced on every change (updates live).
         var ios = !!(window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none'));
+        var ua = navigator.userAgent;
+        var safariDesktop =
+          !ios && /safari/i.test(ua) && !/chrome|chromium|crios|fxios|edg|opr|android/i.test(ua);
+        if (safariDesktop) document.documentElement.classList.add('safari-desktop');
         window.__setThemeColor = function (t, initial) {
           document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
             m.remove();
           });
-          if (ios) {
-            if (!initial) {
+          if (ios || safariDesktop) {
+            if (ios && !initial) {
               // Swap in a fresh strip so Safari treats it as a new fixed bar and re-samples it.
               var edge = document.querySelector('.top-edge');
               if (edge) edge.replaceWith(edge.cloneNode(true));
