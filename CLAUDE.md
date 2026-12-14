@@ -146,6 +146,16 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 - `.github/workflows/deploy.yml` — build + deploy to Pages on push to `main`
 - Local dev: Node >= 22.23.4, `npm install`, `npm run dev` → http://localhost:4321
 
+## Git workflow
+
+- Linear history on `main`: every change goes through a PR on its own branch (e.g. `site/<topic>`),
+  merged with **squash merge** (one commit per PR, titled with the PR number). No merge commits.
+- Keep `main` linear when pulling: `git config pull.rebase true`.
+- If `main` moves while a branch is open: `git rebase main`, then `git push --force-with-lease`.
+- Rewrite only your own feature branches. Never force-push `main`.
+- GitHub repo settings to match: only "Allow squash merging" enabled (message = PR title and
+  description), "Automatically delete head branches" on.
+
 ## Exclusions (important)
 
 - Do NOT include anything about Hot Wheels: Infinite Rush (Milestone project) for now.
