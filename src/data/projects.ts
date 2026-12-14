@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 
+import hotWheels from '../assets/hot-wheels-infinite-rush.jpg';
 import gRavity from '../assets/g-ravity.jpg';
 import greedyGoblins from '../assets/greedy-goblins.jpg';
 import hellsChicken from '../assets/hells-chicken.jpg';
@@ -24,6 +25,18 @@ export interface Project {
 
 // Add a new project by adding one entry to this array (order = display order).
 export const projects: Project[] = [
+  {
+    title: 'Hot Wheels™ Infinite Rush, Milestone',
+    description:
+      'Worked as Gameplay and Graphics programmer for Hot Wheels™ Infinite Rush game at Milestone.',
+    image: hotWheels,
+    imageAlt: 'Hot Wheels Infinite Rush: an off-road car on a desert track',
+    tags: ['Gameplay', 'GFX', 'Unreal', 'Perforce'],
+    links: [
+      { label: 'Game', url: 'https://milestone.it/games/hot-wheels-infinite-rush/', kind: 'web' },
+      { label: 'Milestone', url: 'https://milestone.it', kind: 'web' },
+    ],
+  },
   {
     title: 'G-Ravity',
     description:

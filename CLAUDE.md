@@ -107,18 +107,23 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 
 ### Projects (in this order)
 
-1. **G-Ravity** — Software based on procedural content generation for teaching the theory of
+1. **Hot Wheels™ Infinite Rush, Milestone** — Marco's professional work at Milestone (added at his
+   request, Dec 2026). Description: "Worked as Gameplay and Graphics programmer for Hot Wheels™
+   Infinite Rush game at Milestone." Tags: Gameplay, GFX, Unreal, Perforce.
+   - No source code. Links: game page https://milestone.it/games/hot-wheels-infinite-rush/ and
+     Milestone https://milestone.it
+2. **G-Ravity** — Software based on procedural content generation for teaching the theory of
    universal gravitation.
    - Source: https://github.com/MarkNuar/Unity_G-ravity
    - Gameplays (YouTube playlist): https://youtube.com/playlist?list=PL1bT7e4oorYMuQiCv6lTGJrjyUJdeYIom
-2. **Greedy Goblins** — An online multiplayer game made with Unreal Engine, using client-server
+3. **Greedy Goblins** — An online multiplayer game made with Unreal Engine, using client-server
    prediction and reconciliation.
    - Source: https://github.com/MarkNuar/UE4_GreedyGoblins
    - Trailer: https://youtu.be/t3vYdjqVHCY
-3. **Hell's Chicken** — A 2.5D platform game made with Unity, set in a hellish world.
+4. **Hell's Chicken** — A 2.5D platform game made with Unity, set in a hellish world.
    - Source: https://github.com/MarkNuar/Unity_HellsChicken
    - Trailer: https://youtu.be/7PXGnfp35ew
-4. **Arkanoid** — A recreation of the classic retro game, made with JavaScript and the GLSL
+5. **Arkanoid** — A recreation of the classic retro game, made with JavaScript and the GLSL
    shading language.
    - Source: https://github.com/MarkNuar/WebGL_Arkanoid
    - No image on the old site → use a screenshot if provided, else a styled placeholder.
@@ -158,14 +163,14 @@ https://sites.google.com/view/marcogiuseppecaruso/home
 
 ## Exclusions (important)
 
-- Do NOT include anything about Hot Wheels: Infinite Rush (Milestone project) for now.
+- Hot Wheels™ Infinite Rush is included only as the project card above; nothing else about Milestone work.
 - Do NOT include work experience or education — that lives in the CV.
 
 ## Assets
 
 Images go in `src/assets/` (optimized by Astro's `<Image>`). Use lowercase extensions (`.jpg`, `.png`):
 - (no hero image at the moment — the banner is plain black; there is no social preview image either)
-- `g-ravity.*`, `greedy-goblins.*`, `hells-chicken.*` — project thumbnails
+- `hot-wheels-infinite-rush.*`, `g-ravity.*`, `greedy-goblins.*`, `hells-chicken.*` — project thumbnails
 - `arkanoid.*` — optional
 The images are supplied by Marco (they could not be downloaded automatically from Google Sites).
 
