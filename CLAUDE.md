@@ -74,6 +74,17 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      re-samples. Other browsers: the head script inserts ONE `theme-color` for the active site theme
      and `__setThemeColor` replaces it on toggle. `<noscript>` keeps a media-based pair.
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
+     **Exception, the subtitle fade:** it animates the text `color` alpha, not opacity.
+     Desktop Safari runs scroll-driven transform/opacity animations on its scrolling thread; if the
+     mouse moves while scrolling, the main thread overwrites them with stale values (reproduced in
+     Safari 27 with real input: any mouse movement, even with `pointer-events: none` on the page).
+     An opacity left stale kept "GAME DEVELOPER" faintly visible under the collapsed bar; a colour
+     animation is main-thread only and always ends right. The same Safari behaviour makes the name
+     jitter slightly while the mouse moves — not fixable from the page (tried: no `will-change`,
+     constant keyframes, JS-driven `--p`, removing scroll/gesture listeners, system cursor).
+     Also tried and rejected by Marco: making the name `position: sticky` (scrolls up with the
+     page and pins in the bar halfway through the collapse) — it removes the jitter but changes
+     the motion. Keep the gliding name; don't reintroduce the sticky name unless he asks.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
      extension painted over a fixed button during overscroll at the top. It follows the header with
