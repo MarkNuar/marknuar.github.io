@@ -105,7 +105,9 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      scrolling thread and doesn't jitter; the earlier scroll-driven `translate` did when the mouse
      moved (same Safari behaviour as above). iOS (ios-pin block) keeps the absolute position + scroll-driven
      `translate` (`hero-toggle-follow`), since a sticky toggle in the translated header would get the
-     scroll twice. `transform` is left for hover.
+     scroll twice; there it needs `grid-area: auto` (PR #35), else `.hero > *`'s grid area becomes its
+     containing block and the offset starts below the cap, pushing it 100vh down. `transform` is
+     left for hover.
   2. **Short description:** "Hi, I am Marco, Game Developer & Computer Science Engineer."
      followed by section heading "A collection of my works".
   3. **Projects:** stacked vertically, one card per project (image, title, description, link buttons).
