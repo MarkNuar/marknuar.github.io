@@ -152,7 +152,7 @@ const path = SPRITE.flatMap((row, y) =>
         ev.stopPropagation();
       };
       const onPress = (e: PointerEvent) => {
-        const reach = e.pointerType === 'touch' || e.pointerType === 'pen' ? 48 : 30;
+        const reach = e.pointerType === 'touch' || e.pointerType === 'pen' ? 72 : 45;
         if (Math.hypot(e.clientX - (x + w / 2), e.clientY - (y + h / 2)) > reach) return;
         e.preventDefault();
         e.stopPropagation();

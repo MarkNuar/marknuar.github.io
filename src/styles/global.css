@@ -589,8 +589,8 @@ a {
   color: var(--md-primary);
   /* Hover shows the green hand on desktop (the hit test itself is in LaunchButton.astro). The
      padding/negative margin enlarge the hover area without moving the sprite. */
-  padding: 8px;
-  margin: -8px;
+  padding: 20px;
+  margin: -20px;
   cursor: url('/cursors/pointer.svg') 9 2, pointer;
   will-change: transform;
 }
