@@ -82,6 +82,9 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      animation is main-thread only and always ends right. The same Safari behaviour makes the name
      jitter slightly while the mouse moves — not fixable from the page (tried: no `will-change`,
      constant keyframes, JS-driven `--p`, removing scroll/gesture listeners, system cursor).
+     Also tried and rejected by Marco: making the name `position: sticky` (scrolls up with the
+     page and pins in the bar halfway through the collapse) — it removes the jitter but changes
+     the motion. Keep the gliding name; don't reintroduce the sticky name unless he asks.
      The theme toggle (`src/components/ThemeToggle.astro`, 40px, top-right) is sized to fit inside the
      bar and lives INSIDE the sticky header, not `position: fixed`: mobile Safari's top-bar color
      extension painted over a fixed button during overscroll at the top. It follows the header with
