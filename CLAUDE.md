@@ -71,7 +71,17 @@ https://sites.google.com/view/marcogiuseppecaruso/home
      — otherwise with the fixed bar's own colour. PR #25 (replaces the reload-on-toggle of #24): on
      iOS/iPadOS NO `theme-color` meta is set at all, so Safari follows `.top-edge`, whose colour
      changes with the theme instantly; after a theme change the page scrolls 1px and back so Safari
-     re-samples. Other browsers: the head script inserts ONE `theme-color` for the active site theme
+     re-samples.
+     **Desktop Safari (macOS 26+):** ignores `theme-color` and left its toolbar see-through over the
+     scrolling page; it tints from a fixed bar at the top edge, so `.top-edge` is shown there too
+     (`html.safari-desktop`, set by the head script from the UA). After the page is clicked or
+     scrolled, it LOCKS the sampled colour until reload: a changed strip colour was ignored, and a
+     replaced (clone) or hidden strip made the toolbar see-through again (body background-color as
+     fallback didn't help). There is no direct way to set the toolbar colour. Marco's choice: the
+     strip follows the theme like the header (a fixed `#0b0f0f` strip showed as a grey line in light
+     mode), nothing else happens on theme change, so the toolbar keeps the load-time theme's colour
+     until the next load. (Rejected: reload on toggle; no strip.)
+     Other browsers: the head script inserts ONE `theme-color` for the active site theme
      and `__setThemeColor` replaces it on toggle. `<noscript>` keeps a media-based pair.
      Animate only transform/opacity here — no box-shadow, height or font-size changes.
      **Exception, the subtitle fade:** it animates the text `color` alpha, not opacity.
